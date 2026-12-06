@@ -28,7 +28,8 @@ that the committed site was built with it.
 - **Styles** are built into a single minified stylesheet.
 - **Scripts** are self-hosted. The site's own are two small files: one
   applies your theme before the page paints, the other runs the navigation
-  menu and the theme toggle. The generator adds the site search. There is no
+  menu and the theme toggle. The generator adds the site search, and
+  Cloudflare adds its bot check (see [privacy](/privacy/)). There is no
   client-side framework and no tracking.
 
 The built site is committed to the repository and served as static files by

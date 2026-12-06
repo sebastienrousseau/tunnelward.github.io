@@ -263,7 +263,7 @@
           "name": "Sebastien Rousseau"
         }
       ],
-      "content_html": "The Tunnelward website sets no cookies and runs no analytics. Tunnelward itself is self-hosted and runs on infrastructure you operate.",
+      "content_html": "The Tunnelward website runs no analytics; its one cookie is Cloudflare's bot check. Tunnelward itself is self-hosted on infrastructure you operate.",
       "date_modified": "",
       "date_published": "",
       "id": "https://tunnelward.com/privacy/",

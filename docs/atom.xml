@@ -164,7 +164,7 @@
     <id>https://tunnelward.com/privacy/</id>
     <updated></updated>
     <published></published>
-    <summary>The Tunnelward website sets no cookies and runs no analytics. Tunnelward itself is self-hosted and runs on infrastructure you operate.</summary>
+    <summary>The Tunnelward website runs no analytics; its one cookie is Cloudflare&apos;s bot check. Tunnelward itself is self-hosted on infrastructure you operate.</summary>
     <author><name>Sebastien Rousseau</name></author>
   </entry>
   <entry>

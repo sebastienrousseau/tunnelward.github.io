@@ -15,10 +15,10 @@ Retired paths: none.
   `worker/notFound.js` for 404s, deployed by `deploy-cloudflare.yml`
   (preview to workers.dev from `feat/**`, production on the
   `tunnelward.com/*` route from `main`).
-- [ ] Repository secrets `CLOUDFLARE_API_TOKEN` and
-  `CLOUDFLARE_ACCOUNT_ID` set.
-- [ ] Production Worker serving tunnelward.com; GitHub Pages, which
-  served v0.0.1, turned off.
+- [x] Repository secrets `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID` set (2026-12-06).
+- [x] Production Worker `tunnelward` serving tunnelward.com from v0.0.2
+  (#2, 2026-12-06); GitHub Pages, which served v0.0.1, turned off.
 
 ## 2. Cloudflare zone
 
@@ -26,16 +26,23 @@ Retired paths: none.
   records and `www` CNAME to sebastienrousseau.github.io added
   2026-12-06, as on draftlib.com: the Worker route answers in front of
   them once they are proxied.
-- [ ] Apex and `www` proxied, after the production Worker is deployed.
+- [x] Apex and `www` proxied (2026-12-06).
 - [x] Mail lockdown (null MX, DMARC, empty DKIM wildcard) and CAA
   (letsencrypt.org, pki.goog, ssl.com) present (2026-12-06).
 - [ ] DNSSEC: enabled 2026-12-06, status pending; Cloudflare Registrar
   publishes the DS record. Pass when `dns.google` returns `AD: true`.
-- [ ] Full (strict), TLS 1.3, HSTS, redirects (www, `/index.html`, trailing
-  slash), security headers rule.
+- [x] Full (strict), TLS 1.2 minimum with 1.3 on, Always Use HTTPS, HSTS
+  (zone and `_headers`), security headers rule (2026-12-06).
+- [x] Single redirects, each one 301 hop keeping the query string: `www`
+  to the apex, `/index.html` to the directory URL, a missing trailing
+  slash added on extensionless paths (2026-12-06, tested live).
 - [x] security.txt set in Security Center (2026-12-06), Expires 2027-12-06.
 - [x] Bot Fight Mode and AI Labyrinth on (owner decision, 2026-12-06,
-  overriding the standard's "off").
+  overriding the standard's "off"). Bot Fight Mode injects an inline
+  script that differs per request, so (owner decision, 2026-12-06) every
+  page's policy allows `'unsafe-inline'` scripts and has no hashes
+  (`scripts/post-build.py`: `fix_headers`, `allow_bot_check`). It sets
+  the `cf_clearance` cookie; the privacy page says so.
 
 ## 3. Build
 
@@ -59,7 +66,8 @@ Retired paths: none.
 - [x] Lighthouse (desktop) on all 21 indexable pages, with the
   cloudcdn.pro Tunnelward assets served locally: accessibility, best
   practices and SEO 100 on every page, performance 99 to 100 (2026-12-06).
-  Re-run against the live domain once cloudcdn.pro serves the assets.
+  Live, v0.0.2 (2026-12-06): best practices 92 on every page, from CSP
+  errors on Bot Fight Mode's script; fixed in v0.0.3, re-run pending.
 - [x] 88 external links: all 200 with no redirect, except the three
   cloudcdn.pro Tunnelward assets awaiting the cloudcdn.pro release
   (2026-12-06).
@@ -71,8 +79,10 @@ Retired paths: none.
 
 ## 6. Release
 
-- [ ] `feat/v0.0.1` pull request into `main` (#1), signed and signed-off;
-  merged after cloudcdn.pro #252.
+- [x] v0.0.1 (#1, GitHub Pages) and v0.0.2 (#2, Workers) merged
+  2026-12-06, signed and signed-off; cloudcdn.pro #252 first.
+- [ ] v0.0.3: Bot Fight Mode script allowed by the CSP; privacy page
+  names the `cf_clearance` cookie.
 
 ## 7. Verification (live domain, after deploy)
 
