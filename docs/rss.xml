@@ -144,7 +144,7 @@
     <item>
       <title>Made with Static Site Generator | Tunnelward</title>
       <link>https://tunnelward.com/made-with-ssg/</link>
-      <description>The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served from GitHub Pages.</description>
+      <description>The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served by Cloudflare Workers.</description>
       <guid isPermaLink="true">https://tunnelward.com/made-with-ssg/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>

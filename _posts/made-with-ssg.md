@@ -2,7 +2,7 @@
 name: "Tunnelward"
 short_name: "Tunnelward"
 title: "Made with Static Site Generator | Tunnelward"
-description: "The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served from GitHub Pages."
+description: "The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served by Cloudflare Workers."
 author: "Sebastien Rousseau"
 date: "2026-12-06"
 language: "en-GB"
@@ -32,5 +32,5 @@ that the committed site was built with it.
   client-side framework and no tracking.
 
 The built site is committed to the repository and served as static files by
-GitHub Pages, through Cloudflare. A path with no matching file gets the 404
+Cloudflare Workers. A path with no matching file gets the 404
 page and a 404 status. Every image comes from cloudcdn.pro.

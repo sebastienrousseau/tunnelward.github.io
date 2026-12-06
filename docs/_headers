@@ -1,0 +1,85 @@
+# ssg edge-headers: Netlify _headers
+# ----------------------------------
+# PQC posture: TLS 1.3 with the X25519+ML-KEM-768 hybrid
+# key-exchange suite (RFC 9420 / draft-ietf-tls-hybrid-design).
+# Cloudflare auto-negotiates as of mid-2026; Netlify is
+# behind an opt-in in the platform dashboard; Vercel surfaces
+# the suite once the upstream CDN (Cloudflare/AWS) enables it.
+# Configure at the platform level — this file is documentation
+# of the recommended posture, not a runtime knob.
+# Cloudflare:    https://developers.cloudflare.com/ssl/post-quantum-cryptography/
+# Netlify:       https://docs.netlify.com/edge-functions/overview/
+# Vercel:        https://vercel.com/docs/edge-network/headers
+
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-bfy3BiYi47+vXFiiEHeq/Do5ENaZIwqLtDSb/oyDGUw='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/404/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-HNVweEVV8w2qY/mg/mXBNVbU2OXDsKMQuoTGA5iy0SE='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/about/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-mRuDcL3buylaovkwxUlmokDGVTh97fYwfQnoCFe+kcg='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/accessibility/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-5HOCVmjX6dnquG1Bd0LXlfeS6YyURNB11qt1spSZUEE='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/architecture/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-W7QYW0ftR5zjbRlvEKJM/liiFFjlTNHQCV6Z01IrPwM='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/benchmarks/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-6cw2K/x7saV97C5BbtPW6marL8we/92GoAyT6Lx4Ym0='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/changelog/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-hhpHPNcQ51waB3Vf9OGLkZoXXZYf9xhSBHdh4BdzkiY='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/comparisons/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-GHw2rZuBF1Z5PyALNO4PcEzjPSQE4oQQ846AJozd8Gc='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/compliance/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-xnmMxKNIrCGt4SmsJqL5+W4RBuc3xTOO9Q+s0FlSzqo='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/contact/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-O8SgSJogOgZwzQYrsxBQ1C/c9qby/52xJMbGwAYndrk='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/contributing/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-CVaaGwXtMfdcj3vGE4uZ5F079DOoYL+Zo8W5Od9h3eQ='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/documentation/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-b8qWnmFjjh+zcoEwRmbmTUPXetjYAUeUBP/giNUxLk0='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/examples/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-9jkI961O0p6GMcwcEgK+F8QM/BCEzC5jecCneEpVKtU='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/faqs/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-RYYZ4C5BW52jRwiGVRj9D//lTG8dJUAhV1FAJ9FV3bU='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/features/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-KFEOX+kp2mBfsILfGGBJ4lgP/lgSCUc6j0r4/FhSjtw='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/getting-started/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-V/DY4pMA764fWDZ1bOqWIhyQ6gRLid3wZfV0bPfuckw='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/library/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-cc+QEMBrHahi67MgPLr5jeTeF3aH2Rs4pt8iL0NIiHw='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/made-with-ssg/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-NMoucfALdbL1wa7GOvRqMYyWQM/4lysTYWTm3YeB/QI='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/privacy/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-1oXYaq8rUgN4obmxSw15NLivcZ3oMubTnaTv25IQGrI='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/roadmap/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-yU1XVyj2WNCkItmgJ4VNdxHxjVVbUIOi8v8k8Cj0rk8='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/security/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-QNp3CwfPpGg0E7Wm904VdW6o8U7SJvCmjVSBVGQUSOY='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'
+
+/terms/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ehZFG5ykdzOm2Ls6IjMCyawjovPbQ/LmqKoFMUavgKI='; style-src 'self'; img-src 'self' https: data:; font-src 'self' https:; connect-src 'self'; frame-ancestors 'none'

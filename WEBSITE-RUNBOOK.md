@@ -10,21 +10,23 @@ Retired paths: none.
 
 ## 1. Hosting and deploy
 
-- [ ] Owner decision (2026-12-06): no site is hosted on Cloudflare Workers.
-  GitHub Pages serves `main` `/docs`, with `.nojekyll` and a root `404.html`
-  written by `scripts/post-build.py`. This replaces the standard's
-  Workers rule until the standard is changed.
-- [x] Pages source `main` `/docs`, custom domain tunnelward.com
-  (2026-12-06).
-- [ ] HTTPS enforced, once the certificate is issued.
+- [x] Cloudflare Workers static assets serve `docs/` (owner decision,
+  2026-12-06, as the standard requires): `wrangler.jsonc`, with
+  `worker/notFound.js` for 404s, deployed by `deploy-cloudflare.yml`
+  (preview to workers.dev from `feat/**`, production on the
+  `tunnelward.com/*` route from `main`).
+- [ ] Repository secrets `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID` set.
+- [ ] Production Worker serving tunnelward.com; GitHub Pages, which
+  served v0.0.1, turned off.
 
 ## 2. Cloudflare zone
 
 - [x] Apex A (185.199.108-111.153) and AAAA (2606:50c0:8000-8003::153)
-  records and `www` CNAME to sebastienrousseau.github.io, DNS-only, added
-  2026-12-06; Cloudflare and Google DNS-over-HTTPS return all of them.
-- [ ] Proxy the apex and `www` once GitHub Pages has issued the
-  certificate and HTTPS is enforced.
+  records and `www` CNAME to sebastienrousseau.github.io added
+  2026-12-06, as on draftlib.com: the Worker route answers in front of
+  them once they are proxied.
+- [ ] Apex and `www` proxied, after the production Worker is deployed.
 - [x] Mail lockdown (null MX, DMARC, empty DKIM wildcard) and CAA
   (letsencrypt.org, pki.goog, ssl.com) present (2026-12-06).
 - [ ] DNSSEC: enabled 2026-12-06, status pending; Cloudflare Registrar

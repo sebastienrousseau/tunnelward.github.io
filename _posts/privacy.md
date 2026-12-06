@@ -34,7 +34,7 @@ the site generator adds the site search.
   allows scripts to fetch only from this site, so a search sends nothing
   elsewhere.
 - **No forms.** The site has no forms and posts nothing.
-- **Hosting.** Pages are served by GitHub Pages through Cloudflare, and
+- **Hosting.** Pages are served by Cloudflare Workers, and
   every image (logo, icons, banners and social cards) by cloudcdn.pro. Like
   any web host, these services receive the requests your browser makes to
   them. Fonts and scripts are self-hosted.
