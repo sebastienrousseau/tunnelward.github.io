@@ -1,0 +1,191 @@
+[
+  {
+    "date": "2026-12-06",
+    "description": "Tunnelward is an open-core gateway and connector that let services behind a firewall serve AI agents, maintained by Sebastien Rousseau.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "About Tunnelward and its maintainer | Tunnelward",
+    "url": "https://tunnelward.com/about/",
+    "wordCount": 354
+  },
+  {
+    "date": "2026-12-06",
+    "description": "How the Tunnelward website is built and checked for accessibility, which automated checks run on every push, and how to report a problem.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Accessibility statement for tunnelward.com | Tunnelward",
+    "url": "https://tunnelward.com/accessibility/",
+    "wordCount": 289
+  },
+  {
+    "date": "2026-12-06",
+    "description": "How Tunnelward works: connectors dial out over mutual TLS with hybrid post-quantum key exchange, prove a SPIFFE identity, and serve policed MCP calls.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "How it works: connectors, gateway, identity | Tunnelward",
+    "url": "https://tunnelward.com/architecture/",
+    "wordCount": 1036
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Measured gateway latency, memory per connection and call-receipt cost, with the machine, method and what is not measured yet.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Latency and memory benchmarks | Tunnelward",
+    "url": "https://tunnelward.com/benchmarks/",
+    "wordCount": 1111
+  },
+  {
+    "date": "2026-12-06",
+    "description": "A summary of each Tunnelward release from 0.0.25 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Changelog: Tunnelward releases up to 0.0.25 | Tunnelward",
+    "url": "https://tunnelward.com/changelog/",
+    "wordCount": 1186
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Tunnelward's own column with the test behind each cell, migration guides from Cranker and Cloudflare Tunnel, and when not to use it.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Comparisons and migration guides | Tunnelward",
+    "url": "https://tunnelward.com/comparisons/",
+    "wordCount": 757
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Tunnelward's audit log, signed call receipts, OCSF export, pseudonymisation, DPIA template and compliance mapping, and what they do not claim.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Compliance: audit log, receipts, DPIA | Tunnelward",
+    "url": "https://tunnelward.com/compliance/",
+    "wordCount": 1311
+  },
+  {
+    "date": "2026-12-06",
+    "description": "How to reach the Tunnelward project: private vulnerability reports, conduct reports, proposals and pull requests.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Contact the Tunnelward project | Tunnelward",
+    "url": "https://tunnelward.com/contact/",
+    "wordCount": 176
+  },
+  {
+    "date": "2026-12-06",
+    "description": "How to contribute to Tunnelward: the workflow, commit rules, the Contributor License Agreement and the code rules.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Contributing to Tunnelward | Tunnelward",
+    "url": "https://tunnelward.com/contributing/",
+    "wordCount": 385
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Tunnelward reference: every CLI command, the gateway, connector and control plane configuration sections, the admin API, error ids, and the user manual.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Documentation: CLI, configuration, admin API | Tunnelward",
+    "url": "https://tunnelward.com/documentation/",
+    "wordCount": 1840
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Task-by-task Tunnelward examples from the user manual: a first tunnel, connector identity, route owners, attestation, tool policy tests, audit and receipts.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Examples: tunnels, identity, policy, audit | Tunnelward",
+    "url": "https://tunnelward.com/examples/",
+    "wordCount": 698
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Common questions about Tunnelward: inbound ports, connector identity, post-quantum TLS, MCP, licences, self-hosting and production readiness.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Frequently asked questions about Tunnelward | Tunnelward",
+    "url": "https://tunnelward.com/faqs/",
+    "wordCount": 587
+  },
+  {
+    "date": "2026-12-06",
+    "description": "What Tunnelward does today, by theme: the tunnel, connector identity, agent policy, audit evidence and operations, with the release each shipped in.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Features: tunnel, identity, policy, audit | Tunnelward",
+    "url": "https://tunnelward.com/features/",
+    "wordCount": 1328
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Install Tunnelward with cargo, a release binary, the container image or the Helm chart, then put a tunnel in front of a local service with tunnelward dev.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Getting started: install and run a tunnel | Tunnelward",
+    "url": "https://tunnelward.com/getting-started/",
+    "wordCount": 392
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Tunnelward: serve AI agents from behind a firewall",
+    "url": "https://tunnelward.com/index.html",
+    "wordCount": 294
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Tunnelward is a Rust workspace with one crate per concern: what each crate does, its licence, and where to find it on crates.io and docs.rs.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Crates: embed a connector or a gateway | Tunnelward",
+    "url": "https://tunnelward.com/library/",
+    "wordCount": 640
+  },
+  {
+    "date": "2026-12-06",
+    "description": "The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served from GitHub Pages.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Made with Static Site Generator | Tunnelward",
+    "url": "https://tunnelward.com/made-with-ssg/",
+    "wordCount": 137
+  },
+  {
+    "date": "2026-12-06",
+    "description": "The Tunnelward website sets no cookies and runs no analytics. Tunnelward itself is self-hosted and runs on infrastructure you operate.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Privacy: what tunnelward.com collects | Tunnelward",
+    "url": "https://tunnelward.com/privacy/",
+    "wordCount": 277
+  },
+  {
+    "date": "2026-12-06",
+    "description": "What is planned for Tunnelward after the current release, in order: readiness, then tool trust and delegated identity, then later work.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Roadmap: what comes before 0.1.0 | Tunnelward",
+    "url": "https://tunnelward.com/roadmap/",
+    "wordCount": 496
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Tunnelward's security measures, each with what enforces it: TLS 1.3 only, hybrid post-quantum key exchange, no unsafe code, fuzzing and signed releases.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Security: threat model and supply chain | Tunnelward",
+    "url": "https://tunnelward.com/security/",
+    "wordCount": 1522
+  },
+  {
+    "date": "2026-12-06",
+    "description": "Tunnelward is open source under GPL-3.0-only for the gateway and binaries, and MIT OR Apache-2.0 for the SDK crates.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Terms of use for tunnelward.com | Tunnelward",
+    "url": "https://tunnelward.com/terms/",
+    "wordCount": 168
+  }
+]

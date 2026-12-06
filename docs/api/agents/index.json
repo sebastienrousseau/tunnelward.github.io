@@ -1,0 +1,21 @@
+{
+  "api": "ssg-agent-api",
+  "counts": {
+    "posts": 21,
+    "topics": 0
+  },
+  "links": {
+    "index": "https://tunnelward.com/api/agents/index.json",
+    "person": "https://tunnelward.com/api/agents/person.json",
+    "posts": "https://tunnelward.com/api/agents/posts.json",
+    "topics": "https://tunnelward.com/api/agents/topics.json"
+  },
+  "site": {
+    "description": "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.",
+    "language": "en-GB",
+    "name": "Tunnelward",
+    "title": "Tunnelward | Serve AI agents from behind a firewall",
+    "url": "https://tunnelward.com"
+  },
+  "version": "0.0.77"
+}

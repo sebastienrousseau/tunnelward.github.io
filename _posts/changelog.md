@@ -1,0 +1,233 @@
+---
+name: "Tunnelward"
+short_name: "Tunnelward"
+title: "Changelog: Tunnelward releases up to 0.0.25 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.25 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+author: "Sebastien Rousseau"
+date: "2026-12-06"
+language: "en-GB"
+layout: "page"
+og_card: "changelog"
+breadcrumb: true
+permalink: "https://tunnelward.com/changelog/"
+logo: "https://tunnelward.com/logo.svg"
+banner: "digital-nodes"
+banner_alt: "Glowing red and blue network nodes joined by thin lines on a dark background"
+eyebrow: "Changelog"
+headline: "Changelog"
+lead: "What changed in each release of Tunnelward, newest first. The full history is on GitHub."
+---
+
+Release notes are kept with the source. For the complete, versioned
+history, see:
+
+- [CHANGELOG.md](https://github.com/sebastienrousseau/tunnelward/blob/main/CHANGELOG.md)
+- [Releases on GitHub](https://github.com/sebastienrousseau/tunnelward/releases)
+
+Every release moves the patch number by one. Until 0.1.0, any release
+may change any API, wire format or CLI output; the CHANGELOG says what
+changed.
+
+## 0.0.25
+
+- **Security fix in the conformance harness.** `cross-spawn` 7.1.1
+  closes one critical and two high advisories in the MCP conformance test
+  image. The gateway and connector never shipped it.
+- **Current dependencies.** `kyberlib` 0.0.21, `rustls` 0.23.48, `http`
+  1.6.0 and `pin-project-lite` 0.2.19.
+- **Pull requests can merge again.** The required `cla` check runs
+  again, and a Windows-only race in the approval test is fixed.
+
+## 0.0.24
+
+- **Ready for an outside review.** A scope for external reviewers and a
+  threat model of 20 threats, each with the test that enforces its
+  control or the release that plans one. Three more parsers are fuzzed in
+  CI.
+- **Provenance you can check offline.** Each release carries its signed
+  SLSA provenance as an asset, so `gh attestation verify --bundle` works
+  without GitHub's attestation store.
+- **Documentation to run it.** A user manual in eight chapters,
+  migration guides from Cranker and Cloudflare Tunnel, governance, a
+  public roadmap, and a first compliance mapping to DORA, ISO/IEC 27001,
+  NIST SP 800-53 and SOC 2.
+
+## 0.0.23
+
+- **A rewritten tool never reaches the agent.** The connector registers
+  with its MCP server's name, version and tool digest, and a new or
+  changed tool is refused with a JSON-RPC error before an agent can act
+  on it.
+- **Try a policy before enforcing it.** Shadow paths forward what the
+  policy would deny and write why into the audit log.
+- **Rolling updates that let calls finish.** On SIGTERM the gateway
+  drains its connections (30 s by default) and the connector gives its
+  requests 30 s to finish.
+- **Checked against MCP itself.** passmcp and the MCP conformance suite
+  run through the tunnel.
+
+## 0.0.22
+
+- **Gateway-blind mode (experimental).** An agent seals a tool call's
+  arguments to the connector's key; the gateway still routes, applies
+  policy and rate limits, and audits by tool name.
+- **Hybrid post-quantum end to end.** Sealing is HPKE (RFC 9180) with
+  X-Wing (ML-KEM-768 and X25519), checked against RFC 9180's test vectors
+  and the X-Wing draft's known answers.
+- **Agent helpers in TypeScript and Java.**
+
+## 0.0.21
+
+- **Gateways as Kubernetes resources.** `tunnelward operator` (alpha)
+  keeps each `TunnelwardGateway` running, with route ownership from
+  `ConnectorBinding`s and the tool policy from a `RoutePolicy`.
+- **A broken change never reaches a running gateway.** The operator
+  checks every change with the gateway's own parsers first.
+
+## 0.0.20
+
+- **Audit events reach a SIEM as they happen.** Each audit entry as an
+  OCSF event over syslog (RFC 5424, over TLS) and as OpenTelemetry logs.
+- **A person approves each high-impact call** through MCP's URL
+  elicitation and an OIDC sign-in.
+- **`tunnelward crypto report`** for a post-quantum inventory.
+- **A DPIA template**, `docs/DPIA.md`.
+
+## 0.0.19
+
+- **A control plane (alpha).** `tunnelward control` signs each tool
+  policy an operator publishes, and gateways with `[control]` pull it
+  over mutual TLS.
+- **Operators sign in with OIDC**, and a role from a token claim decides
+  whether each may view, publish or roll back.
+- **Every change has a name on it** in the control's audit log.
+
+## 0.0.18
+
+- **Every connector registration is audited**: accepted, refused or
+  failed, with the identity the certificate proves and the identity the
+  connector claimed.
+- **Which statement admitted a connector**: the SHA-256 of the passmcp
+  statement an admission used is recorded.
+- **A dependency gate**: the list of third-party crates may only shrink.
+
+## 0.0.17
+
+- **A conformance kit (alpha).** `tunnelward conformance` runs six
+  protocol checks against a gateway as a connector.
+- **A Helm chart for the gateway**, published as a signed OCI chart.
+- **Integration tests in Java** with a Testcontainers module.
+
+## 0.0.16
+
+- **Risk scoring.** With `[risk]`, every request gets a 0 to 100 score,
+  and a policy rule can refuse calls above a threshold.
+- **Canaries end the session.**
+- **Traces and RED metrics** without the OpenTelemetry SDK.
+
+## 0.0.15
+
+- **Admission by attestation.** A route can admit only connectors that
+  present a passmcp statement, signed by a key the gateway trusts.
+- **Revoking a statement drains its connections.**
+- **`tunnelward attest verify`** checks a statement offline.
+
+## 0.0.14
+
+- **A tamper-evident audit log.** Hash-chained JSON Lines with composite
+  ML-DSA-65 + Ed25519 signed checkpoints, checked offline by
+  `tunnelward audit verify`.
+- **No raw personal data by default**: addresses and certificates as
+  keyed-hash pseudonyms, bodies as digests.
+- **Signed call receipts**, opt-in.
+- **OCSF export** with `tunnelward audit export`.
+
+## 0.0.13
+
+- **A stdio MCP server behind the tunnel**, served as Streamable HTTP.
+- **Claim mismatches flagged**: a declared provider the gateway did not
+  see can be refused by policy.
+- **First benchmark numbers** (see [benchmarks](/benchmarks/)).
+- **Kani proofs** for the frame parser.
+
+## 0.0.12
+
+- **A tool policy for each MCP call**, with `tunnelward policy test`.
+- **Bound and single-use tokens** (DPoP, certificate-bound) and
+  idempotency keys on high-impact calls.
+- **State shared across gateways** through a Redis-compatible store.
+- **Provider snapshots signed** with a composite ML-DSA-65 + Ed25519 key.
+
+## 0.0.11
+
+- **Agents must hold a token**: the gateway is an OAuth 2.1 resource
+  server per the MCP authorisation spec.
+- **SVID rotation and enrolment** without a restart.
+- **Requests tagged with the AI provider** that sent them.
+
+## 0.0.10
+
+- **A connector is who its certificate says**: the SPIFFE ID is read
+  from the X.509-SVID. Breaking: connector certificates must be SVIDs.
+- **Routes have owners.**
+- **Registration limits enforced.**
+
+## 0.0.9
+
+- **The gateway reads MCP** envelopes without their arguments.
+- **A request id** on every request.
+- **Certificates reloaded from disk** and dark mode, without restarts.
+- **`tunnelward connector`** and per-path CORS.
+
+## 0.0.8
+
+- **`tunnelward dev`**: a gateway and a connector in one command.
+- **On crates.io.**
+- **An admin API**, and `tunnelward gateway --config`, `config check`
+  and `doctor`, with stable error ids.
+
+## 0.0.7
+
+- **Agents can connect** over HTTP/1.1 and HTTP/2.
+- **The real client address**, from trusted proxies only.
+- **Limits at the door** and observer hooks.
+
+## 0.0.6
+
+- **Connectors stay connected**, with jittered reconnects.
+- **Leases renew without dropping requests.**
+- **Drain with a deadline**, and keep-alive pings.
+
+## 0.0.5
+
+- **Pools and fair load** across connectors.
+- **Requests wait** in a bounded queue instead of failing.
+- **Forwarding to your service** over TCP, TLS or a Unix socket.
+- **SDK crates relicensed** MIT OR Apache-2.0.
+
+## 0.0.4
+
+- **A working tunnel**: reverse HTTP/2 over the connector's outbound
+  TLS connection.
+- **Routing by domain and path.**
+- **Strict admission.**
+
+## 0.0.3
+
+- **Post-quantum TLS by default**: TLS 1.3 only, `X25519MLKEM768`
+  offered first.
+- **Mutual TLS for connectors.**
+- **Signed checksums** in releases.
+
+## 0.0.2
+
+- **The wire protocol**: Register, Accept and Reject frames.
+- **Length checked before reading.**
+- **Property tests, Miri and fuzzing.**
+
+## 0.0.1
+
+- **The workspace**: one crate per concern, and a `tunnelward` binary
+  that reports its version.
+- **One gate**, `cargo xtask ci`, which CI runs.
+- **Rust 1.89 and up.**

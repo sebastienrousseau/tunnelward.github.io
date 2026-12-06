@@ -1,0 +1,21 @@
+# Tunnelward
+> Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.
+
+Tunnelward is a self-hosted Rust gateway and connector, pre-0.1.0 and not yet for production. Source: https://github.com/sebastienrousseau/tunnelward
+
+## Install
+- Cargo: `cargo install --locked tunnelward`
+- Release binaries: https://github.com/sebastienrousseau/tunnelward/releases
+- Container image: `ghcr.io/sebastienrousseau/tunnelward`
+
+## Core resources
+- Homepage: https://tunnelward.com/
+- How it works: https://tunnelward.com/architecture/
+- Getting started: https://tunnelward.com/getting-started/
+- Documentation: https://tunnelward.com/documentation/
+- Features: https://tunnelward.com/features/
+- Crates: https://tunnelward.com/library/
+- Examples: https://tunnelward.com/examples/
+- Security: https://tunnelward.com/security/
+- Compliance: https://tunnelward.com/compliance/
+- FAQ: https://tunnelward.com/faqs/

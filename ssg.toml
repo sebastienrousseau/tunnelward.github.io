@@ -1,0 +1,17 @@
+# Site-level configuration for tunnelward.com
+site_name = "Tunnelward"
+site_title = "Tunnelward | Serve AI agents from behind a firewall"
+site_description = "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port."
+base_url = "https://tunnelward.com"
+language = "en-GB"
+
+content_dir = "_posts"
+template_dir = "_layouts"
+output_dir = "docs"
+
+[agents]
+agents_txt = true
+ai_plugin = false
+
+[agents.mcp]
+enabled = false

@@ -1,0 +1,14 @@
+{
+  "name": "Tunnelward",
+  "short_name": "Tunnelward",
+  "description": "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    { "src": "https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "https://cloudcdn.pro/tunnelward/v1/icons/192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://cloudcdn.pro/tunnelward/v1/icons/512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

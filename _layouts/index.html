@@ -1,0 +1,130 @@
+{{#extends "base"}}
+{{#block "main"}}
+<section class="page-banner home-banner" aria-labelledby="hero-heading">
+  {{#if banner}}
+  <img class="page-banner-image"
+       src="https://cloudcdn.pro/stocks/images/{{banner}}-1200.webp"
+       srcset="https://cloudcdn.pro/stocks/images/{{banner}}-640.webp 640w,
+               https://cloudcdn.pro/stocks/images/{{banner}}-1200.webp 1200w"
+       sizes="100vw"
+       width="1440" height="830"
+       alt="{{banner_alt}}"
+       fetchpriority="high" decoding="async" />
+  {{/if}}
+  <div class="hero-art" aria-hidden="true"><span class="hero-mark-art"></span></div>
+  <div class="page-banner-body">
+    <div class="container stack">
+      <p class="eyebrow">{{eyebrow}}</p>
+      <h1 id="hero-heading">{{headline}}</h1>
+      <p class="lead">{{lead}}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{locale_path}}getting-started/">Get started</a>
+        <a class="btn btn-secondary" href="{{locale_path}}architecture/">How it works</a>
+        <a class="btn btn-outline" href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">Source on GitHub</a>
+      </div>
+      <div class="terminal hero-terminal">
+        <div class="terminal-bar" aria-hidden="true">
+          <span class="terminal-dot"></span>
+          <span class="terminal-dot"></span>
+          <span class="terminal-dot"></span>
+          <span class="terminal-title">Install and try Tunnelward</span>
+        </div>
+        <div class="terminal-screen" tabindex="0" role="group" aria-label="Install Tunnelward and put a tunnel in front of a local service">
+          <p class="term-static"><span class="term-prompt" aria-hidden="true">$ </span>cargo install --locked tunnelward</p>
+          <p class="term-static"><span class="term-prompt" aria-hidden="true">$ </span>tunnelward dev --to http://127.0.0.1:8080</p>
+        </div>
+      </div>
+      <p class="hero-install-more"><a href="{{locale_path}}getting-started/">Release binaries, the container image and the Helm chart</a></p>
+      <ul class="trust-strip" role="list">
+        <li>No inbound port</li>
+        <li>TLS 1.3, X25519MLKEM768</li>
+        <li>SPIFFE identity</li>
+        <li>Hash-chained audit log</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" aria-labelledby="pillars-heading">
+  <div class="container stack">
+    <h2 id="pillars-heading" class="statement">Dial out. Prove it. Keep the record.</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <p class="pillar-num">0</p>
+        <h3>Inbound ports.</h3>
+        <p>A connector beside your service dials out to the gateway, so the service needs no inbound port. Agents reach it through the gateway.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">PQ</p>
+        <h3>Post-quantum on every TLS hop.</h3>
+        <p>TLS 1.3 only, with the hybrid <code>X25519MLKEM768</code> key exchange offered first and mutual TLS between connector and gateway. A test asserts the negotiated group.</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">SVID</p>
+        <h3>Identity, then admission.</h3>
+        <p>A connector registers as the SPIFFE ID in its X.509-SVID and no other, and a route belongs to one identity. Routes can require a signed passmcp attestation.</p>
+      </div>
+    </div>
+    <p class="section-link"><a href="{{locale_path}}security/">Security and supply chain</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="lineup-heading">
+  <div class="container stack">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="lineup-heading">One crate per concern.</h2>
+      <p class="lead">So the protocol core can be fuzzed and audited on its own.</p>
+    </div>
+    <div class="lineup">
+      <a class="lineup-item" href="{{locale_path}}architecture/#the-connection">
+        <h3>Connector</h3>
+        <p>Outbound registration and a stdio bridge: the private side, next to the MCP server.</p>
+      </a>
+      <a class="lineup-item" href="{{locale_path}}architecture/#routing">
+        <h3>Gateway</h3>
+        <p>Ingress, routing, admission and the admin API: the public side agents connect to.</p>
+      </a>
+      <a class="lineup-item" href="{{locale_path}}architecture/#agents-and-policy">
+        <h3>Policy</h3>
+        <p>Per-tool policy and evidence levels, allowing or denying each <code>tools/call</code>.</p>
+      </a>
+      <a class="lineup-item" href="{{locale_path}}compliance/">
+        <h3>Audit</h3>
+        <p>A hash-chained log with signed checkpoints, pseudonyms, signed call receipts, an offline verifier and OCSF export.</p>
+      </a>
+      <a class="lineup-item" href="{{locale_path}}features/">
+        <h3>Risk</h3>
+        <p>A 0 to 100 risk score from velocity, tool-sequence drift, canary tools and canary records.</p>
+      </a>
+      <a class="lineup-item" href="{{locale_path}}library/">
+        <h3>Every part is a crate</h3>
+        <p>Embed a connector or a gateway in your own service; the <code>tunnelward</code> binary operates them all.</p>
+      </a>
+    </div>
+    <p class="section-link"><a href="{{locale_path}}features/">See every capability</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="body-heading">
+  <div class="container prose">
+    <h2 id="body-heading" class="visually-hidden">About Tunnelward</h2>
+    {{!content}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div class="stack">
+        <h2 id="cta-heading">A tunnel in one command.</h2>
+        <p>The <strong>tunnelward dev</strong> command runs a gateway and a connector together, over the same mutual TLS with post-quantum key exchange a real deployment uses.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{locale_path}}getting-started/">Get started</a>
+        <a class="btn btn-outline" href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">Source on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{/block}}

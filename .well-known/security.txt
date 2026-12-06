@@ -1,0 +1,6 @@
+# RFC 9116 Coordinated Vulnerability Disclosure Metadata
+Contact: https://github.com/sebastienrousseau/tunnelward/security/advisories/new
+Expires: 2027-12-06T23:59:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://tunnelward.com/.well-known/security.txt
+Policy: https://github.com/sebastienrousseau/tunnelward/blob/main/SECURITY.md
