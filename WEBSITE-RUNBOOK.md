@@ -14,15 +14,21 @@ Retired paths: none.
   GitHub Pages serves `main` `/docs`, with `.nojekyll` and a root `404.html`
   written by `scripts/post-build.py`. This replaces the standard's
   Workers rule until the standard is changed.
-- [ ] Pages source set to `main` `/docs`, custom domain tunnelward.com,
-  HTTPS enforced.
+- [x] Pages source `main` `/docs`, custom domain tunnelward.com
+  (2026-12-06).
+- [ ] HTTPS enforced, once the certificate is issued.
 
 ## 2. Cloudflare zone
 
-- [ ] Apex and `www` records to GitHub Pages; proxied once the Pages
-  certificate is issued.
-- [ ] DNSSEC, mail lockdown (SPF `-all`, DMARC `p=reject`, null MX, empty
-  DKIM), CAA.
+- [x] Apex A (185.199.108-111.153) and AAAA (2606:50c0:8000-8003::153)
+  records and `www` CNAME to sebastienrousseau.github.io, DNS-only, added
+  2026-12-06; Cloudflare and Google DNS-over-HTTPS return all of them.
+- [ ] Proxy the apex and `www` once GitHub Pages has issued the
+  certificate and HTTPS is enforced.
+- [x] Mail lockdown (null MX, DMARC, empty DKIM wildcard) and CAA
+  (letsencrypt.org, pki.goog, ssl.com) present (2026-12-06).
+- [ ] DNSSEC: enabled 2026-12-06, status pending; Cloudflare Registrar
+  publishes the DS record. Pass when `dns.google` returns `AD: true`.
 - [ ] Full (strict), TLS 1.3, HSTS, redirects (www, `/index.html`, trailing
   slash), security headers rule.
 - [x] security.txt set in Security Center (2026-12-06), Expires 2027-12-06.
@@ -63,7 +69,8 @@ Retired paths: none.
 
 ## 6. Release
 
-- [ ] `feat/v0.0.1` pull request into `main`, signed and signed-off.
+- [ ] `feat/v0.0.1` pull request into `main` (#1), signed and signed-off;
+  merged after cloudcdn.pro #252.
 
 ## 7. Verification (live domain, after deploy)
 
