@@ -145,12 +145,12 @@
   },
   {
     "date": "2026-12-06",
-    "description": "The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served from GitHub Pages.",
+    "description": "The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served by Cloudflare Workers.",
     "locale": "en-GB",
     "tags": [],
     "title": "Made with Static Site Generator | Tunnelward",
     "url": "https://tunnelward.com/made-with-ssg/",
-    "wordCount": 137
+    "wordCount": 135
   },
   {
     "date": "2026-12-06",
@@ -159,7 +159,7 @@
     "tags": [],
     "title": "Privacy: what tunnelward.com collects | Tunnelward",
     "url": "https://tunnelward.com/privacy/",
-    "wordCount": 277
+    "wordCount": 275
   },
   {
     "date": "2026-12-06",

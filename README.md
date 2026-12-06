@@ -17,9 +17,11 @@ make build        # ssg build, post-build fixes, content check -> docs/
 make audit        # contrast and regression checks
 ```
 
-`docs/` is committed and is what GitHub Pages serves (branch `main`, folder
-`/docs`), behind the tunnelward.com Cloudflare zone. The site is not hosted on
-Cloudflare Workers.
+`docs/` is committed and is what Cloudflare Workers serves, as static assets
+(`wrangler.jsonc`). `.github/workflows/deploy-cloudflare.yml` deploys a
+preview to workers.dev from a `feat/**` branch and production, on the
+`tunnelward.com/*` route, from `main`. `worker/notFound.js` answers a
+missing path with the 404 page and a 404 status.
 
 ## Images
 

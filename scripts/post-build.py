@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 """Post-build for tunnelward.com: every fix the generator does not make.
 
+The site in docs/ is served by Cloudflare Workers static assets
+(wrangler.jsonc); worker/notFound.js answers 404s.
+
 Runs from `make build`, after `ssg build` wrote public/. Idempotent: running
 it twice gives the same docs/ tree (WEBSITE-STANDARD section 3).
 """
@@ -19,9 +22,11 @@ DOMAIN = "tunnelward.com"
 BASE_URL = f"https://{DOMAIN}"
 LASTMOD = "2026-12-06"
 DEV_HOSTS = ("http://127.0.0.1:8000", "http://localhost:8000")
-# Outputs the site must not publish: the zone sets the headers, there is no
-# news section, and the generator's caches are not content.
-UNPUBLISHED = ("_headers", "news-sitemap.xml", ".meta", ".ssg-cache", ".ssg-plugin-cache.json")
+# Outputs the site must not publish: there is no news section; the
+# generator's caches, its header files for other platforms (.ssg) and its
+# empty CNAME are not content. Workers static assets apply the _headers
+# file the generator writes.
+UNPUBLISHED = (".ssg", "CNAME", "news-sitemap.xml", ".meta", ".ssg-cache", ".ssg-plugin-cache.json")
 # Site-wide files the generator also writes into every page directory.
 PER_PAGE_STRAYS = ("manifest.json", "robots.txt", "rss.xml", "sitemap.xml", "news-sitemap.xml")
 THEME = "#0b0e14"
@@ -256,12 +261,6 @@ def remove_unpublished(root):
             remove_path(os.path.join(page_dir, name))
 
 
-def pages_files(root):
-    """GitHub Pages: a root 404.html, and no Jekyll (it drops `_` paths)."""
-    shutil.copyfile(os.path.join(root, "404", "index.html"), os.path.join(root, "404.html"))
-    write_text(root, ".nojekyll", "")
-
-
 def post_build():
     for path in glob.glob(f"{OUTPUT_DIR}/**/*.html", recursive=True):
         fix_html(path)
@@ -272,8 +271,6 @@ def post_build():
     urls = indexable_urls(OUTPUT_DIR)
     write_text(OUTPUT_DIR, "sitemap.xml", sitemap_xml(urls))
     write_text(OUTPUT_DIR, "llms.txt", LLMS_TXT)
-    write_text(OUTPUT_DIR, "CNAME", f"{DOMAIN}\n")
-    pages_files(OUTPUT_DIR)
     copy_tree(OUTPUT_DIR, DOCS_DIR)
     print(f"Post-build complete ({len(urls)} indexable URLs).")
 

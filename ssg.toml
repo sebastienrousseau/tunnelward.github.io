@@ -9,6 +9,9 @@ content_dir = "_posts"
 template_dir = "_layouts"
 output_dir = "docs"
 
+[edge_headers]
+targets = ["netlify", "cloudflare", "vercel"]
+
 [agents]
 agents_txt = true
 ai_plugin = false
