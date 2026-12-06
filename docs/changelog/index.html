@@ -1,0 +1,135 @@
+<!DOCTYPE html> <!-- `no-js` is removed by theme-init.js. Until then, and forever if
+     scripting is unavailable, the stylesheet uses it to keep every
+     JavaScript-dependent affordance in a usable state. --> <html lang="en-GB" class="no-js"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /> <title>Changelog: Tunnelward releases up to 0.0.25 | Tunnelward</title> <!-- Strict same-origin policy. 'wasm-unsafe-eval' is what lets
+         WebAssembly.instantiateStreaming run the playground bundle. It permits
+         WASM compilation only; it does not re-enable eval() for JavaScript,
+         which is why it exists as a separate keyword. Without it the engine
+         fails to load with a CompileError and the playground silently becomes
+         a static shell. There is no form endpoint: the site posts nothing. --> <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';base-uri 'none';object-src 'none';script-src 'self';style-src 'self';img-src 'self' data: https://cloudcdn.pro;font-src 'self';connect-src 'self';manifest-src 'self';form-action 'none'"
+    /> <meta name="author" content="Sebastien Rousseau"> <meta name="description" content="A summary of each Tunnelward release from 0.0.25 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."> <!-- Absolute URLs: Open Graph consumers do not resolve relative paths. --> <meta property="og:image" content="https://cloudcdn.pro/tunnelward/v1/og/changelog.png" /> <meta property="og:image:width" content="1200" /> <meta property="og:image:height" content="630" /> <meta property="og:image:alt" content="Changelog: Tunnelward releases up to 0.0.25 | Tunnelward" /> <meta name="twitter:image" content="https://cloudcdn.pro/tunnelward/v1/og/changelog.png" />  <link rel="alternate" hreflang="en-GB" href="https://tunnelward.com/changelog/" /> <link rel="alternate" hreflang="x-default" href="https://tunnelward.com/changelog/" /> <link rel="alternate" type="application/rss+xml" title="Tunnelward RSS" href="/rss.xml" /> <link rel="alternate" type="application/atom+xml" title="Tunnelward Atom" href="/atom.xml" /> <link rel="alternate" type="application/feed+json" title="Tunnelward JSON Feed" href="/feed.json" /> <link rel="manifest" href="/manifest.json" /> <link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg" /> <link rel="icon" href="https://cloudcdn.pro/tunnelward/v1/favicon.ico" sizes="any" /> <link rel="apple-touch-icon" href="https://cloudcdn.pro/tunnelward/v1/icons/180x180.png" /> <meta name="color-scheme" content="light dark" /> <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" /> <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" /> <!-- Native cross-document View Transitions. Browsers without support
+         ignore the hint and perform an ordinary navigation. --> <meta name="view-transition" content="same-origin" /> <!-- Authored structured data; see README "Structured data". --> <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tunnelward.com/#website",
+            "url": "https://tunnelward.com/",
+            "name": "Tunnelward",
+            "description": "A summary of each Tunnelward release from 0.0.25 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
+            "inLanguage": "en-GB"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://tunnelward.com/#organization",
+            "name": "Tunnelward",
+            "url": "https://tunnelward.com/",
+            "logo": "https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg",
+            "description": "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.",
+            "sameAs": [
+              "https://github.com/sebastienrousseau/tunnelward",
+              "https://crates.io/crates/tunnelward"
+            ]
+          },
+          
+          
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://tunnelward.com/changelog/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tunnelward.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Changelog", "item": "https://tunnelward.com/changelog/" }
+            ]
+          },
+          
+          
+          {
+            "@type": "WebPage",
+            "@id": "https://tunnelward.com/changelog/#webpage",
+            "url": "https://tunnelward.com/changelog/",
+            "name": "Changelog: Tunnelward releases up to 0.0.25 | Tunnelward",
+            "description": "A summary of each Tunnelward release from 0.0.25 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
+            "inLanguage": "en-GB",
+            "isPartOf": { "@id": "https://tunnelward.com/#website" },
+            "publisher": { "@id": "https://tunnelward.com/#organization" },
+            "datePublished": "2026-12-06"
+          }
+        ]
+      }
+    </script> <!-- One stylesheet, built from styles.css then brand.css in that order:
+         brand.css overrides the design system and is unlayered, so it has to
+         follow it. Concatenated because both were render-blocking and the page
+         waited for the slower of two requests; minified because the sources are
+         half comments, which are worth their bytes in the repository and
+         nothing at all on the critical path. --> <link rel="stylesheet" href="/site.css" /> <!-- Only the playground needs the app styles. Loading them on every page
+         would be a page-weight regression for the pages that never use them. --> <!-- Fetched early so it is already in cache when the parser reaches its
+         tag at the end of the body. Without this the browser paints the plain
+         transcripts, waits a round trip for the script, and then replaces them
+         with taller terminals -- a layout shift that only appears over a real
+         network, which is why it did not show up locally. --> <!-- The banner is the largest thing on the page and therefore what Largest
+         Contentful Paint measures. Left to be discovered when the parser reaches
+         the image element, it starts only after the stylesheets, and the whole
+         page waits on it. Preloading with the same srcset and sizes lets it begin with the
+         first bytes of the document and still pick the right candidate. --> <link rel="preload" as="image"
+          href="https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp"
+          imagesrcset="https://cloudcdn.pro/stocks/images/digital-nodes-640.webp 640w,
+                       https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp 1200w"
+          imagesizes="100vw"
+          fetchpriority="high" /> <script src="/theme-init.6e337882.js" integrity="sha384-6BiTg7An7lCF6/gXP3wEYKbA+kpEcBUzq3CQIrq0dq0RpUhM09+XTuViJCc23wHX" crossorigin="anonymous"></script> <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1"> <meta property="og:title" content="Changelog: Tunnelward releases up to 0.0.25 | Tunnelward">
+<meta property="og:description" content="Changelog Changelog What changed in each release of Tunnelward, newest first. The full history is on GitHub. Release notes are kept with the source. For the">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tunnelward.com/changelog/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Changelog: Tunnelward releases up to 0.0.25 | Tunnelward">
+<meta name="twitter:description" content="Changelog Changelog What changed in each release of Tunnelward, newest first. The full history is on GitHub. Release notes are kept with the source. For the">
+<link rel="canonical" href="https://tunnelward.com/changelog/"><link rel="stylesheet" href="/_csp/43c1a17b3aee048a.css" integrity="sha384-Bb1gtO3MG1MT5PGeYbbueG8v5BQt7qbsjdUiZ6bClotB6m6Q4ECA48/aMb5tBTdp" crossorigin="anonymous"><link rel="sbom" type="application/vnd.cyclonedx+json" href="/sbom.cdx.json">
+</head> <body> <a class="skip-link" href="#main">Skip to main content</a> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="/"> <span class="brand-mark" aria-hidden="true"></span> <span class="brand-text">Tunnelward</span> </a> <nav class="site-nav" aria-label="Primary"> <!-- Always present; CSS hides it above 48rem. --> <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      > <span class="visually-hidden">Menu</span> <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <line x1="3" y1="6" x2="21" y2="6" /> <line x1="3" y1="12" x2="21" y2="12" /> <line x1="3" y1="18" x2="21" y2="18" /> </svg> <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <line x1="5" y1="5" x2="19" y2="19" /> <line x1="19" y1="5" x2="5" y2="19" /> </svg> </button> <!-- Five categories and one action, not a list of pages: how it
+           works, what it does, the crates it ships as, how to use it, who is
+           behind it. Each carries the pages beneath it. --> <ul class="nav-menu" id="navMenu"> <li> <a class="nav-link" href="/architecture/" >How it works</a> </li> <li> <a class="nav-link" href="/features/" >Features</a> </li> <li> <a class="nav-link" href="/library/" >Crates</a> </li> <li> <a class="nav-link" href="/documentation/" >Docs</a> </li> <li> <a class="nav-link" href="/about/" >About</a> </li> <li> <a class="nav-link nav-cta" href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">GitHub</a> </li> </ul> <!-- Icon swapped by CSS on [data-theme]; no scripted relabelling. --> <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"> <span class="visually-hidden">Dark theme</span> <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <circle cx="12" cy="12" r="4" /> <line x1="12" y1="2" x2="12" y2="5" /> <line x1="12" y1="19" x2="12" y2="22" /> <line x1="2" y1="12" x2="5" y2="12" /> <line x1="19" y1="12" x2="22" y2="12" /> </svg> <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /> </svg> </button> </nav> </div> </header> <main id="main"> <!-- Every page opens with the same masthead, and a photograph behind it when
+     the page names one. Consistency is the point: a reference page and a
+     briefing page should look like parts of the same publication, and the
+     difference between them should be the content, not the furniture.
+
+     The scrim does the work. Photographs vary in brightness and colour; the
+     gradient does not, so the title has the same contrast whichever image sits
+     underneath, and it renders identically on the pages that have no image. --> <section class="page-banner" aria-labelledby="page-heading"> <img class="page-banner-image"
+       src="https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp"
+       srcset="https://cloudcdn.pro/stocks/images/digital-nodes-640.webp 640w,
+               https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp 1200w"
+       sizes="100vw"
+       width="1280" height="340"
+       alt="Glowing red and blue network nodes joined by thin lines on a dark background"
+       fetchpriority="high" decoding="async" /> <div class="page-banner-body"> <div class="container stack"> <p class="eyebrow">Changelog</p> <h1 id="page-heading">Changelog</h1> <p class="lead">What changed in each release of Tunnelward, newest first. The full history is on GitHub.</p> </div> </div> </section> <article class="section"> <div class="container prose stack"> <p>Release notes are kept with the source. For the complete, versioned history, see:</p> <ul> <li><a href="https://github.com/sebastienrousseau/tunnelward/blob/main/CHANGELOG.md">CHANGELOG.md</a></li> <li><a href="https://github.com/sebastienrousseau/tunnelward/releases">Releases on GitHub</a></li> </ul> <p>Every release moves the patch number by one. Until 0.1.0, any release may change any API, wire format or CLI output; the CHANGELOG says what changed.</p> <h2 id="0-0-25">0.0.25</h2> <ul> <li><strong>Security fix in the conformance harness.</strong> <code>cross-spawn</code> 7.1.1 closes one critical and two high advisories in the MCP conformance test image. The gateway and connector never shipped it.</li> <li><strong>Current dependencies.</strong> <code>kyberlib</code> 0.0.21, <code>rustls</code> 0.23.48, <code>http</code> 1.6.0 and <code>pin-project-lite</code> 0.2.19.</li> <li><strong>Pull requests can merge again.</strong> The required <code>cla</code> check runs again, and a Windows-only race in the approval test is fixed.</li> </ul> <h2 id="0-0-24">0.0.24</h2> <ul> <li><strong>Ready for an outside review.</strong> A scope for external reviewers and a threat model of 20 threats, each with the test that enforces its control or the release that plans one. Three more parsers are fuzzed in CI.</li> <li><strong>Provenance you can check offline.</strong> Each release carries its signed SLSA provenance as an asset, so <code>gh attestation verify --bundle</code> works without GitHub's attestation store.</li> <li><strong>Documentation to run it.</strong> A user manual in eight chapters, migration guides from Cranker and Cloudflare Tunnel, governance, a public roadmap, and a first compliance mapping to DORA, ISO/IEC 27001, NIST SP 800-53 and SOC 2.</li> </ul> <h2 id="0-0-23">0.0.23</h2> <ul> <li><strong>A rewritten tool never reaches the agent.</strong> The connector registers with its MCP server's name, version and tool digest, and a new or changed tool is refused with a JSON-RPC error before an agent can act on it.</li> <li><strong>Try a policy before enforcing it.</strong> Shadow paths forward what the policy would deny and write why into the audit log.</li> <li><strong>Rolling updates that let calls finish.</strong> On SIGTERM the gateway drains its connections (30 s by default) and the connector gives its requests 30 s to finish.</li> <li><strong>Checked against MCP itself.</strong> passmcp and the MCP conformance suite run through the tunnel.</li> </ul> <h2 id="0-0-22">0.0.22</h2> <ul> <li><strong>Gateway-blind mode (experimental).</strong> An agent seals a tool call's arguments to the connector's key; the gateway still routes, applies policy and rate limits, and audits by tool name.</li> <li><strong>Hybrid post-quantum end to end.</strong> Sealing is HPKE (RFC 9180) with X-Wing (ML-KEM-768 and X25519), checked against RFC 9180's test vectors and the X-Wing draft's known answers.</li> <li><strong>Agent helpers in TypeScript and Java.</strong></li> </ul> <h2 id="0-0-21">0.0.21</h2> <ul> <li><strong>Gateways as Kubernetes resources.</strong> <code>tunnelward operator</code> (alpha) keeps each <code>TunnelwardGateway</code> running, with route ownership from <code>ConnectorBinding</code>s and the tool policy from a <code>RoutePolicy</code>.</li> <li><strong>A broken change never reaches a running gateway.</strong> The operator checks every change with the gateway's own parsers first.</li> </ul> <h2 id="0-0-20">0.0.20</h2> <ul> <li><strong>Audit events reach a SIEM as they happen.</strong> Each audit entry as an OCSF event over syslog (RFC 5424, over TLS) and as OpenTelemetry logs.</li> <li><strong>A person approves each high-impact call</strong> through MCP's URL elicitation and an OIDC sign-in.</li> <li><strong><code>tunnelward crypto report</code></strong> for a post-quantum inventory.</li> <li><strong>A DPIA template</strong>, <code>docs/DPIA.md</code>.</li> </ul> <h2 id="0-0-19">0.0.19</h2> <ul> <li><strong>A control plane (alpha).</strong> <code>tunnelward control</code> signs each tool policy an operator publishes, and gateways with <code>[control]</code> pull it over mutual TLS.</li> <li><strong>Operators sign in with OIDC</strong>, and a role from a token claim decides whether each may view, publish or roll back.</li> <li><strong>Every change has a name on it</strong> in the control's audit log.</li> </ul> <h2 id="0-0-18">0.0.18</h2> <ul> <li><strong>Every connector registration is audited</strong>: accepted, refused or failed, with the identity the certificate proves and the identity the connector claimed.</li> <li><strong>Which statement admitted a connector</strong>: the SHA-256 of the passmcp statement an admission used is recorded.</li> <li><strong>A dependency gate</strong>: the list of third-party crates may only shrink.</li> </ul> <h2 id="0-0-17">0.0.17</h2> <ul> <li><strong>A conformance kit (alpha).</strong> <code>tunnelward conformance</code> runs six protocol checks against a gateway as a connector.</li> <li><strong>A Helm chart for the gateway</strong>, published as a signed OCI chart.</li> <li><strong>Integration tests in Java</strong> with a Testcontainers module.</li> </ul> <h2 id="0-0-16">0.0.16</h2> <ul> <li><strong>Risk scoring.</strong> With <code>[risk]</code>, every request gets a 0 to 100 score, and a policy rule can refuse calls above a threshold.</li> <li><strong>Canaries end the session.</strong></li> <li><strong>Traces and RED metrics</strong> without the OpenTelemetry SDK.</li> </ul> <h2 id="0-0-15">0.0.15</h2> <ul> <li><strong>Admission by attestation.</strong> A route can admit only connectors that present a passmcp statement, signed by a key the gateway trusts.</li> <li><strong>Revoking a statement drains its connections.</strong></li> <li><strong><code>tunnelward attest verify</code></strong> checks a statement offline.</li> </ul> <h2 id="0-0-14">0.0.14</h2> <ul> <li><strong>A tamper-evident audit log.</strong> Hash-chained JSON Lines with composite ML-DSA-65 + Ed25519 signed checkpoints, checked offline by <code>tunnelward audit verify</code>.</li> <li><strong>No raw personal data by default</strong>: addresses and certificates as keyed-hash pseudonyms, bodies as digests.</li> <li><strong>Signed call receipts</strong>, opt-in.</li> <li><strong>OCSF export</strong> with <code>tunnelward audit export</code>.</li> </ul> <h2 id="0-0-13">0.0.13</h2> <ul> <li><strong>A stdio MCP server behind the tunnel</strong>, served as Streamable HTTP.</li> <li><strong>Claim mismatches flagged</strong>: a declared provider the gateway did not see can be refused by policy.</li> <li><strong>First benchmark numbers</strong> (see <a href="/benchmarks/">benchmarks</a>).</li> <li><strong>Kani proofs</strong> for the frame parser.</li> </ul> <h2 id="0-0-12">0.0.12</h2> <ul> <li><strong>A tool policy for each MCP call</strong>, with <code>tunnelward policy test</code>.</li> <li><strong>Bound and single-use tokens</strong> (DPoP, certificate-bound) and idempotency keys on high-impact calls.</li> <li><strong>State shared across gateways</strong> through a Redis-compatible store.</li> <li><strong>Provider snapshots signed</strong> with a composite ML-DSA-65 + Ed25519 key.</li> </ul> <h2 id="0-0-11">0.0.11</h2> <ul> <li><strong>Agents must hold a token</strong>: the gateway is an OAuth 2.1 resource server per the MCP authorisation spec.</li> <li><strong>SVID rotation and enrolment</strong> without a restart.</li> <li><strong>Requests tagged with the AI provider</strong> that sent them.</li> </ul> <h2 id="0-0-10">0.0.10</h2> <ul> <li><strong>A connector is who its certificate says</strong>: the SPIFFE ID is read from the X.509-SVID. Breaking: connector certificates must be SVIDs.</li> <li><strong>Routes have owners.</strong></li> <li><strong>Registration limits enforced.</strong></li> </ul> <h2 id="0-0-9">0.0.9</h2> <ul> <li><strong>The gateway reads MCP</strong> envelopes without their arguments.</li> <li><strong>A request id</strong> on every request.</li> <li><strong>Certificates reloaded from disk</strong> and dark mode, without restarts.</li> <li><strong><code>tunnelward connector</code></strong> and per-path CORS.</li> </ul> <h2 id="0-0-8">0.0.8</h2> <ul> <li><strong><code>tunnelward dev</code></strong>: a gateway and a connector in one command.</li> <li><strong>On crates.io.</strong></li> <li><strong>An admin API</strong>, and <code>tunnelward gateway --config</code>, <code>config check</code> and <code>doctor</code>, with stable error ids.</li> </ul> <h2 id="0-0-7">0.0.7</h2> <ul> <li><strong>Agents can connect</strong> over HTTP/1.1 and HTTP/2.</li> <li><strong>The real client address</strong>, from trusted proxies only.</li> <li><strong>Limits at the door</strong> and observer hooks.</li> </ul> <h2 id="0-0-6">0.0.6</h2> <ul> <li><strong>Connectors stay connected</strong>, with jittered reconnects.</li> <li><strong>Leases renew without dropping requests.</strong></li> <li><strong>Drain with a deadline</strong>, and keep-alive pings.</li> </ul> <h2 id="0-0-5">0.0.5</h2> <ul> <li><strong>Pools and fair load</strong> across connectors.</li> <li><strong>Requests wait</strong> in a bounded queue instead of failing.</li> <li><strong>Forwarding to your service</strong> over TCP, TLS or a Unix socket.</li> <li><strong>SDK crates relicensed</strong> MIT OR Apache-2.0.</li> </ul> <h2 id="0-0-4">0.0.4</h2> <ul> <li><strong>A working tunnel</strong>: reverse HTTP/2 over the connector's outbound TLS connection.</li> <li><strong>Routing by domain and path.</strong></li> <li><strong>Strict admission.</strong></li> </ul> <h2 id="0-0-3">0.0.3</h2> <ul> <li><strong>Post-quantum TLS by default</strong>: TLS 1.3 only, <code>X25519MLKEM768</code> offered first.</li> <li><strong>Mutual TLS for connectors.</strong></li> <li><strong>Signed checksums</strong> in releases.</li> </ul> <h2 id="0-0-2">0.0.2</h2> <ul> <li><strong>The wire protocol</strong>: Register, Accept and Reject frames.</li> <li><strong>Length checked before reading.</strong></li> <li><strong>Property tests, Miri and fuzzing.</strong></li> </ul> <h2 id="0-0-1">0.0.1</h2> <ul> <li><strong>The workspace</strong>: one crate per concern, and a <code>tunnelward</code> binary that reports its version.</li> <li><strong>One gate</strong>, <code>cargo xtask ci</code>, which CI runs.</li> <li><strong>Rust 1.89 and up.</strong></li> </ul> </div> </article> </main> <footer class="site-footer"> <div class="container"> <div class="footer-cols"> <div> <h2>Product</h2> <ul> <li><a href="/architecture/">How it works</a></li> <li><a href="/features/">Features</a></li> <li><a href="/library/">Crates</a></li> <li><a href="/documentation/">Documentation</a></li> <li><a href="/comparisons/">Comparisons</a></li> <li><a href="/roadmap/">Roadmap</a></li> <li><a href="/changelog/">Changelog</a></li> </ul> </div> <div> <h2>Source</h2> <ul> <li><a href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">Tunnelward on GitHub</a></li> <li><a href="https://github.com/sebastienrousseau/tunnelward/releases" rel="noopener noreferrer">Releases</a></li> <li><a href="/getting-started/">Getting started</a></li> <li><a href="/examples/">Examples</a></li> <li><a href="/benchmarks/">Benchmarks</a></li> </ul> </div> <div> <h2>About</h2> <ul> <li><a href="/about/">About Tunnelward</a></li> <li><a href="/security/">Security &amp; supply chain</a></li> <li><a href="/compliance/">Audit &amp; compliance</a></li> <li><a href="/contributing/">Contributing</a></li> <li><a href="/contact/">Contact</a></li> <li><a href="/faqs/">FAQ</a></li> </ul> </div> <div> <h2>Feeds</h2> <ul> <li><a href="/rss.xml">RSS</a></li> <li><a href="/atom.xml">Atom</a></li> <li><a href="/feed.json">JSON Feed</a></li> <li><a href="/sitemap.xml">Sitemap</a></li> <li><a href="/accessibility/">Accessibility</a></li> </ul> </div> </div> <div class="footer-assurance"> <p><strong>No inbound port.</strong> Services dial out to a gateway and prove what they are; agents reach them through it.</p> <p><strong>Post-quantum on every TLS hop.</strong> TLS 1.3 only, with <code>X25519MLKEM768</code> offered first, and mutual TLS between connector and gateway.</p> <p><strong>Two licences, split by what you embed.</strong> MIT or Apache-2.0 for the connector and SDK crates; GPL-3.0-only for the gateway and the <code>tunnelward</code> binary.</p> </div> <div class="footer-legal"> <span>&copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. This website is released under Apache-2.0 or MIT.</span> <span>Tunnelward is an independent open-source project, not yet ready for production. <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/made-with-ssg/">Made with SSG</a>.</span> </div> </div> </footer> <script src="/main.567b5e32.js" defer integrity="sha384-3CYCm6lvqmBqwpDWdjUrGl86C9MlJqnRTPWjTwgUWHamxtkdcjDgyOiUH4lkAJbt" crossorigin="anonymous"></script> 
+<!-- SSG Search Widget -->
+<div id="ssg-search-widget">
+
+<!-- Search trigger button -->
+<button id="ssg-search-btn" type="button" aria-label="Search">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<span>Search</span>
+<kbd>K</kbd>
+</button>
+<!-- Search modal -->
+<div id="ssg-search-overlay" role="dialog" aria-label="Search">
+<div id="ssg-search-box">
+<div id="ssg-search-header">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input id="ssg-search-input" type="search" placeholder="Search documentation..." autocomplete="off" aria-label="Search"/>
+</div>
+<div id="ssg-search-results" aria-live="polite"></div>
+<div id="ssg-sr-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="ssg-search-footer"><span><kbd>Esc</kbd> close</span><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span><span><kbd>Enter</kbd> open</span></div>
+</div>
+</div>
+<script src="/_csp/61bc2fae7f71ccad.js" integrity="sha384-0oRzEmXgr9FJ6ttOmzhFx2dsSPgkO2fWLDzcLRT0sq5M9fYUce/wBPOMY7XmqkLT" crossorigin="anonymous"></script>
+</div>
+</body> </html> 

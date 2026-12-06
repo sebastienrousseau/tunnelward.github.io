@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Build Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: HTML validation (recommended + WCAG rules)
+        run: npx --yes html-validate@10 "docs/**/*.html"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: ssg pin is the latest release and built docs/
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-ssg-pin.py
+
+      - name: WCAG AAA contrast audit
+        run: python3 audit/contrast.py
+
+      - name: Content integrity (no wrong-product / broken assets)
+        run: python3 scripts/check-content.py docs
+
+      - name: SEO (titles, descriptions, headings, canonical, cards, links, sitemap)
+        run: python3 scripts/check-seo.py docs
+
+      - name: Structure & self-hosting guardrails
+        run: |
+          fail=0
+          while IFS= read -r -d '' f; do
+            n=$(grep -o '<h1' "$f" | wc -l)
+            [ "$n" -eq 1 ] || { echo "::error file=$f::expected exactly one <h1>, found $n"; fail=1; }
+            grep -q 'rel="canonical"' "$f" || { echo "::error file=$f::missing canonical"; fail=1; }
+            grep -q 'Content-Security-Policy' "$f" || { echo "::error file=$f::missing CSP"; fail=1; }
+            grep -q 'class="skip-link"' "$f" || { echo "::error file=$f::missing skip link"; fail=1; }
+            if grep -qoE 'style="[^"]' "$f"; then echo "::error file=$f::inline style attribute (CSP forbids)"; fail=1; fi
+            if grep -oE '(src|href)="https?://[^"]+\.(css|js|woff2?|png|jpg|jpeg|webp|gif)"' "$f" | grep -v 'cloudcdn.pro'; then
+              echo "::error file=$f::external asset reference (site must be self-hosted or from trusted cdn)"; fail=1
+            fi
+          done < <(find docs -name '*.html' -print0)
+          if [ "$fail" -eq 0 ]; then echo "All structure & self-hosting guardrails passed."; fi
+          exit $fail
+
+      - name: Accessibility (axe-core, rendered)
+        run: |
+          npm install --no-save puppeteer-core@23 axe-core@4
+          ( cd docs && python3 -m http.server 8099 >/tmp/httpd.log 2>&1 & )
+          sleep 3
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)"
+          echo "Using Chrome at: $CHROME_PATH"
+          CHROME_PATH="$CHROME_PATH" node scripts/a11y-axe.mjs http://localhost:8099 docs
+
+      - name: "Lighthouse (performance, best practices and SEO, measured)"
+        run: |
+          npm install --no-save lighthouse@12 chrome-launcher
+          ( cd docs && python3 -m http.server 8099 >/tmp/httpd.log 2>&1 & )
+          sleep 3
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)"
+          echo "Using Chrome at: $CHROME_PATH"
+          CHROME_PATH="$CHROME_PATH" node scripts/lighthouse-check.mjs http://localhost:8099

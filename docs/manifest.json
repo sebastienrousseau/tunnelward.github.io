@@ -1,0 +1,11 @@
+{
+  "background_color": "#ffffff",
+  "description": "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.",
+  "display": "standalone",
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": "#0b0e14"
+}

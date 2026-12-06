@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Tunnelward</title>
+  <link href="https://tunnelward.com/atom.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://tunnelward.com"/>
+  <id>https://tunnelward.com</id>
+  <updated></updated>
+  <entry>
+    <title>Page not found on tunnelward.com | Tunnelward</title>
+    <link href="https://tunnelward.com/404/"/>
+    <id>https://tunnelward.com/404/</id>
+    <updated></updated>
+    <published></published>
+    <summary>The page you asked for does not exist on tunnelward.com. Go back to the home page, the documentation or the getting-started guide.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>About Tunnelward and its maintainer | Tunnelward</title>
+    <link href="https://tunnelward.com/about/"/>
+    <id>https://tunnelward.com/about/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Tunnelward is an open-core gateway and connector that let services behind a firewall serve AI agents, maintained by Sebastien Rousseau.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Accessibility statement for tunnelward.com | Tunnelward</title>
+    <link href="https://tunnelward.com/accessibility/"/>
+    <id>https://tunnelward.com/accessibility/</id>
+    <updated></updated>
+    <published></published>
+    <summary>How the Tunnelward website is built and checked for accessibility, which automated checks run on every push, and how to report a problem.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>How it works: connectors, gateway, identity | Tunnelward</title>
+    <link href="https://tunnelward.com/architecture/"/>
+    <id>https://tunnelward.com/architecture/</id>
+    <updated></updated>
+    <published></published>
+    <summary>How Tunnelward works: connectors dial out over mutual TLS with hybrid post-quantum key exchange, prove a SPIFFE identity, and serve policed MCP calls.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Latency and memory benchmarks | Tunnelward</title>
+    <link href="https://tunnelward.com/benchmarks/"/>
+    <id>https://tunnelward.com/benchmarks/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Measured gateway latency, memory per connection and call-receipt cost, with the machine, method and what is not measured yet.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Changelog: Tunnelward releases up to 0.0.25 | Tunnelward</title>
+    <link href="https://tunnelward.com/changelog/"/>
+    <id>https://tunnelward.com/changelog/</id>
+    <updated></updated>
+    <published></published>
+    <summary>A summary of each Tunnelward release from 0.0.25 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Comparisons and migration guides | Tunnelward</title>
+    <link href="https://tunnelward.com/comparisons/"/>
+    <id>https://tunnelward.com/comparisons/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Tunnelward&apos;s own column with the test behind each cell, migration guides from Cranker and Cloudflare Tunnel, and when not to use it.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Compliance: audit log, receipts, DPIA | Tunnelward</title>
+    <link href="https://tunnelward.com/compliance/"/>
+    <id>https://tunnelward.com/compliance/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Tunnelward&apos;s audit log, signed call receipts, OCSF export, pseudonymisation, DPIA template and compliance mapping, and what they do not claim.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Contact the Tunnelward project | Tunnelward</title>
+    <link href="https://tunnelward.com/contact/"/>
+    <id>https://tunnelward.com/contact/</id>
+    <updated></updated>
+    <published></published>
+    <summary>How to reach the Tunnelward project: private vulnerability reports, conduct reports, proposals and pull requests.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Contributing to Tunnelward | Tunnelward</title>
+    <link href="https://tunnelward.com/contributing/"/>
+    <id>https://tunnelward.com/contributing/</id>
+    <updated></updated>
+    <published></published>
+    <summary>How to contribute to Tunnelward: the workflow, commit rules, the Contributor License Agreement and the code rules.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Documentation: CLI, configuration, admin API | Tunnelward</title>
+    <link href="https://tunnelward.com/documentation/"/>
+    <id>https://tunnelward.com/documentation/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Tunnelward reference: every CLI command, the gateway, connector and control plane configuration sections, the admin API, error ids, and the user manual.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Examples: tunnels, identity, policy, audit | Tunnelward</title>
+    <link href="https://tunnelward.com/examples/"/>
+    <id>https://tunnelward.com/examples/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Task-by-task Tunnelward examples from the user manual: a first tunnel, connector identity, route owners, attestation, tool policy tests, audit and receipts.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Frequently asked questions about Tunnelward | Tunnelward</title>
+    <link href="https://tunnelward.com/faqs/"/>
+    <id>https://tunnelward.com/faqs/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Common questions about Tunnelward: inbound ports, connector identity, post-quantum TLS, MCP, licences, self-hosting and production readiness.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Features: tunnel, identity, policy, audit | Tunnelward</title>
+    <link href="https://tunnelward.com/features/"/>
+    <id>https://tunnelward.com/features/</id>
+    <updated></updated>
+    <published></published>
+    <summary>What Tunnelward does today, by theme: the tunnel, connector identity, agent policy, audit evidence and operations, with the release each shipped in.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Getting started: install and run a tunnel | Tunnelward</title>
+    <link href="https://tunnelward.com/getting-started/"/>
+    <id>https://tunnelward.com/getting-started/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Install Tunnelward with cargo, a release binary, the container image or the Helm chart, then put a tunnel in front of a local service with tunnelward dev.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Crates: embed a connector or a gateway | Tunnelward</title>
+    <link href="https://tunnelward.com/library/"/>
+    <id>https://tunnelward.com/library/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Tunnelward is a Rust workspace with one crate per concern: what each crate does, its licence, and where to find it on crates.io and docs.rs.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Made with Static Site Generator | Tunnelward</title>
+    <link href="https://tunnelward.com/made-with-ssg/"/>
+    <id>https://tunnelward.com/made-with-ssg/</id>
+    <updated></updated>
+    <published></published>
+    <summary>The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served from GitHub Pages.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Privacy: what tunnelward.com collects | Tunnelward</title>
+    <link href="https://tunnelward.com/privacy/"/>
+    <id>https://tunnelward.com/privacy/</id>
+    <updated></updated>
+    <published></published>
+    <summary>The Tunnelward website sets no cookies and runs no analytics. Tunnelward itself is self-hosted and runs on infrastructure you operate.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Roadmap: what comes before 0.1.0 | Tunnelward</title>
+    <link href="https://tunnelward.com/roadmap/"/>
+    <id>https://tunnelward.com/roadmap/</id>
+    <updated></updated>
+    <published></published>
+    <summary>What is planned for Tunnelward after the current release, in order: readiness, then tool trust and delegated identity, then later work.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Security: threat model and supply chain | Tunnelward</title>
+    <link href="https://tunnelward.com/security/"/>
+    <id>https://tunnelward.com/security/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Tunnelward&apos;s security measures, each with what enforces it: TLS 1.3 only, hybrid post-quantum key exchange, no unsafe code, fuzzing and signed releases.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Terms of use for tunnelward.com | Tunnelward</title>
+    <link href="https://tunnelward.com/terms/"/>
+    <id>https://tunnelward.com/terms/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Tunnelward is open source under GPL-3.0-only for the gateway and binaries, and MIT OR Apache-2.0 for the SDK crates.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+</feed>
