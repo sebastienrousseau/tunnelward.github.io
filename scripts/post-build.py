@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shutil
+import uuid
 
 OUTPUT_DIR = "public"
 DOCS_DIR = "docs"
@@ -119,6 +120,23 @@ def fix_manifest(root):
             manifest[key] = THEME
     with open(path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
+
+
+def fix_sbom(root):
+    """The generator stamps the SBOM with the build time and a random
+    serial, so every rebuild differs. Pin the time to LASTMOD and derive
+    the serial from the content, so the same site gives the same file."""
+    path = os.path.join(root, "sbom.cdx.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        sbom = json.load(f)
+    sbom.setdefault("metadata", {})["timestamp"] = f"{LASTMOD}T00:00:00Z"
+    sbom.pop("serialNumber", None)
+    digest = json.dumps(sbom, sort_keys=True)
+    sbom["serialNumber"] = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, BASE_URL + digest)}"
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(sbom, f, indent=2)
 
 
 def replace_dev_hosts(text):
@@ -249,6 +267,7 @@ def post_build():
         fix_html(path)
     fix_feeds(OUTPUT_DIR)
     fix_manifest(OUTPUT_DIR)
+    fix_sbom(OUTPUT_DIR)
     remove_unpublished(OUTPUT_DIR)
     urls = indexable_urls(OUTPUT_DIR)
     write_text(OUTPUT_DIR, "sitemap.xml", sitemap_xml(urls))
