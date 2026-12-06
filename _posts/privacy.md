@@ -2,7 +2,7 @@
 name: "Tunnelward"
 short_name: "Tunnelward"
 title: "Privacy: what tunnelward.com collects | Tunnelward"
-description: "The Tunnelward website sets no cookies and runs no analytics. Tunnelward itself is self-hosted and runs on infrastructure you operate."
+description: "The Tunnelward website runs no analytics; its one cookie is Cloudflare's bot check. Tunnelward itself is self-hosted on infrastructure you operate."
 author: "Sebastien Rousseau"
 date: "2026-12-06"
 language: "en-GB"
@@ -15,15 +15,15 @@ banner: "digital-nodes"
 banner_alt: "Glowing red and blue network nodes joined by thin lines on a dark background"
 eyebrow: "Privacy"
 headline: "Privacy"
-lead: "No cookies or analytics on this site. Tunnelward runs on your infrastructure, under your control."
+lead: "No analytics on this site, and one security cookie. Tunnelward runs on your infrastructure, under your control."
 ---
 
 ## This website
 
-This site sets no cookies and runs no analytics or tracking scripts. Its
-Content-Security-Policy lets scripts load only from the site itself. Its own
-scripts apply your theme and run the navigation menu and the theme toggle;
-the site generator adds the site search.
+This site runs no analytics or tracking scripts. Its Content-Security-Policy
+lets scripts load only from the site itself. Its own scripts apply your theme
+and run the navigation menu and the theme toggle; the site generator adds the
+site search.
 
 - **Theme preference.** If you press the theme toggle, your choice (`light` or
   `dark`) is saved in your browser's local storage under the key `theme`, so
@@ -33,6 +33,12 @@ the site generator adds the site search.
 - **Search.** Site search runs in your browser. Its Content-Security-Policy
   allows scripts to fetch only from this site, so a search sends nothing
   elsewhere.
+- **Bot check.** Cloudflare, which serves the site, adds a short script to
+  each page that checks whether a browser or an automated client is making
+  the request. It sends its result to Cloudflare under this site's address
+  (`/cdn-cgi/challenge-platform/`) and stores it in one cookie,
+  `cf_clearance`, which your browser keeps for a year and scripts cannot
+  read. It is there to block abusive traffic, not to track you.
 - **No forms.** The site has no forms and posts nothing.
 - **Hosting.** Pages are served by Cloudflare Workers, and
   every image (logo, icons, banners and social cards) by cloudcdn.pro. Like

@@ -144,6 +144,23 @@ def fix_sbom(root):
         json.dump(sbom, f, indent=2)
 
 
+def fix_headers(root):
+    """Cloudflare's bot check (Bot Fight Mode, owner decision 2026-12-06)
+    injects an inline script that changes on every request, so no hash can
+    allow it. Allow inline scripts in the site-wide policy and drop ssg's
+    per-page policies: a hash in a policy makes browsers ignore
+    'unsafe-inline', and every policy sent must allow the script."""
+    path = os.path.join(root, "_headers")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        blocks = f.read().split("\n\n")
+    kept = [b for b in blocks if not re.match(r"/\S*\n  Content-Security-Policy: [^\n]*'sha256-", b)]
+    text = "\n\n".join(kept).replace("script-src 'self';", "script-src 'self' 'unsafe-inline';")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text.rstrip("\n") + "\n")
+
+
 def replace_dev_hosts(text):
     for host in DEV_HOSTS:
         text = text.replace(host, BASE_URL)
@@ -225,6 +242,17 @@ def fix_accessibility(content):
     return re.sub(r'aria-label="Table, scrollable horizontally"', number, content)
 
 
+def allow_bot_check(content):
+    """ssg strips 'unsafe-inline' from the meta policy; put it back for
+    Cloudflare's bot check (see fix_headers)."""
+    return re.sub(
+        r'(http-equiv="Content-Security-Policy"\s+content="[^"]*?script-src \'self\')(;)',
+        r"\1 'unsafe-inline'\2",
+        content,
+        count=1,
+    )
+
+
 def fix_html(path):
     with open(path, encoding="utf-8") as f:
         content = f.read()
@@ -232,6 +260,7 @@ def fix_html(path):
     content = restore_raw_html(content)
     content = fix_headings(content)
     content = fix_accessibility(content)
+    content = allow_bot_check(content)
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
 
@@ -267,6 +296,7 @@ def post_build():
     fix_feeds(OUTPUT_DIR)
     fix_manifest(OUTPUT_DIR)
     fix_sbom(OUTPUT_DIR)
+    fix_headers(OUTPUT_DIR)
     remove_unpublished(OUTPUT_DIR)
     urls = indexable_urls(OUTPUT_DIR)
     write_text(OUTPUT_DIR, "sitemap.xml", sitemap_xml(urls))

@@ -150,16 +150,16 @@
     "tags": [],
     "title": "Made with Static Site Generator | Tunnelward",
     "url": "https://tunnelward.com/made-with-ssg/",
-    "wordCount": 135
+    "wordCount": 143
   },
   {
     "date": "2026-12-06",
-    "description": "The Tunnelward website sets no cookies and runs no analytics. Tunnelward itself is self-hosted and runs on infrastructure you operate.",
+    "description": "The Tunnelward website runs no analytics; its one cookie is Cloudflare's bot check. Tunnelward itself is self-hosted on infrastructure you operate.",
     "locale": "en-GB",
     "tags": [],
     "title": "Privacy: what tunnelward.com collects | Tunnelward",
     "url": "https://tunnelward.com/privacy/",
-    "wordCount": 275
+    "wordCount": 339
   },
   {
     "date": "2026-12-06",
