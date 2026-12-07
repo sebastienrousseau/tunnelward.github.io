@@ -7,6 +7,28 @@ def glob_js(directory):
     return [os.path.join(directory, f) for f in os.listdir(directory) if f.endswith(".js")]
 
 
+def security_txt_errors(docs_dir):
+    """RFC 9116: both paths carry the same file, with a Contact and an
+    Expires in the future."""
+    from datetime import datetime, timezone
+    errors = []
+    texts = []
+    for rel in ("security.txt", os.path.join(".well-known", "security.txt")):
+        path = os.path.join(docs_dir, rel)
+        text = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+        texts.append(text)
+        if not re.search(r"^Contact: https://", text, re.M):
+            errors.append(f"{rel}: missing or has no Contact")
+            continue
+        expires = re.search(r"^Expires: (\S+)", text, re.M)
+        when = expires and datetime.fromisoformat(expires.group(1).replace("Z", "+00:00"))
+        if not when or when <= datetime.now(timezone.utc):
+            errors.append(f"{rel}: Expires missing or in the past")
+    if texts[0] != texts[1]:
+        errors.append("security.txt and .well-known/security.txt differ")
+    return errors
+
+
 def run_regression():
     repo_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     docs_dir = os.path.join(repo_path, "docs")
@@ -19,6 +41,8 @@ def run_regression():
         fpath = os.path.join(docs_dir, rf)
         if not os.path.isfile(fpath) or os.path.getsize(fpath) == 0:
             errors.append(f"Missing or empty essential file: {rf}")
+
+    errors.extend(security_txt_errors(docs_dir))
 
     js_files = [f for f in os.listdir(docs_dir) if (f.startswith("main.") and f.endswith(".js")) or f == "main.js"]
     if not js_files:

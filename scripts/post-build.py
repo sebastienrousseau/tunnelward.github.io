@@ -290,6 +290,16 @@ def remove_unpublished(root):
             remove_path(os.path.join(page_dir, name))
 
 
+def publish_security_txt(root):
+    """ssg writes an empty security.txt. Publish the committed one at both
+    RFC 9116 paths; it matches what the zone's Security Center serves."""
+    with open(os.path.join(".well-known", "security.txt"), encoding="utf-8") as f:
+        text = f.read()
+    os.makedirs(os.path.join(root, ".well-known"), exist_ok=True)
+    write_text(root, "security.txt", text)
+    write_text(os.path.join(root, ".well-known"), "security.txt", text)
+
+
 def post_build():
     for path in glob.glob(f"{OUTPUT_DIR}/**/*.html", recursive=True):
         fix_html(path)
@@ -301,6 +311,7 @@ def post_build():
     urls = indexable_urls(OUTPUT_DIR)
     write_text(OUTPUT_DIR, "sitemap.xml", sitemap_xml(urls))
     write_text(OUTPUT_DIR, "llms.txt", LLMS_TXT)
+    publish_security_txt(OUTPUT_DIR)
     copy_tree(OUTPUT_DIR, DOCS_DIR)
     print(f"Post-build complete ({len(urls)} indexable URLs).")
 

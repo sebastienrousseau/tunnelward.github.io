@@ -29,9 +29,11 @@ Retired paths: none.
 - [x] Apex and `www` proxied (2026-12-06).
 - [x] Mail lockdown (null MX, DMARC, empty DKIM wildcard) and CAA
   (letsencrypt.org, pki.goog, ssl.com) present (2026-12-06).
-- [ ] DNSSEC: enabled 2026-12-06 14:32 UTC, still pending at 22:41 with
-  no DS record at the registrar; switched off and on again 22:41 to
-  re-trigger Cloudflare Registrar, which publishes the DS record. Pass when `dns.google` returns `AD: true`.
+- [x] DNSSEC: enabled 2026-12-06 14:32 UTC; Cloudflare Registrar never
+  sent the DS record (an off/on re-trigger at 22:41 did not help).
+  Cloudflare support case #02473337 synced the registry on 2026-12-07:
+  DS `2371 13 2 B385CAE3...` at Verisign, `AD: true` from 1.1.1.1 and
+  8.8.8.8 (2026-12-07 18:16 UTC).
 - [x] Full (strict), TLS 1.2 minimum with 1.3 on, Always Use HTTPS, HSTS
   (zone and `_headers`), security headers rule (2026-12-06).
 - [x] Single redirects, each one 301 hop keeping the query string: `www`
@@ -104,12 +106,31 @@ Retired paths: none.
 
 ## 7. Verification (live domain, after deploy)
 
-- [x] Live, 2026-12-06: HTTP to HTTPS, `www`, `/index.html` and trailing
-  slash each a single 301 keeping the query string; unknown paths and
-  `/404/` answer 404; security.txt at both paths; HSTS, CSP, nosniff,
-  frame denial, cross-origin, referrer and permissions headers present;
-  `_headers` and `.ssg/` not served.
-- [ ] Every remaining check in WEBSITE-STANDARD section 7, and DNSSEC.
+Live checks against https://tunnelward.com/, redirect-following off:
+
+- [x] Apex serves `200` with HSTS and the security headers (2026-12-06).
+- [x] www, HTTP upgrade, `/index.html`, trailing slash: one `301` each,
+  query string kept (2026-12-06).
+- [x] Retired paths: none.
+- [x] 404: unknown paths and `/404/` answer `404` with the site's page.
+- [x] DNSSEC: `AD: true` (2026-12-07).
+- [x] Mail lockdown: SPF `v=spf1 -all`, one DMARC record `p=reject;
+  sp=reject`, MX `0 .` (2026-12-07).
+- [x] `/.well-known/security.txt`: Canonical, Contact, Expires
+  2027-12-06, Policy, Preferred-Languages (2026-12-07).
+- [ ] `/security.txt`: ssg wrote it empty, live since v0.0.1 (200, no
+  body). Fixed in v0.0.5: post-build publishes the committed file at both
+  paths and `regression-test.py` fails on an empty or expired one.
+  Re-check live after the v0.0.5 deploy.
+- [x] Sitemap: 21 `<loc>`, each `200`, no redirect, no `noindex`
+  (2026-12-07).
+- [x] Deployed tree: 53 live files byte-identical to `docs/` on `main`
+  (ca735d1 tree), HTML compared with Bot Fight Mode's injected script
+  removed (2026-12-07).
+- [x] Consoles, no open error (2026-12-07): Google (breadcrumbs 7 valid,
+  0 invalid; no manual actions; page indexing still processing), Bing
+  (sitemap Success, 21 URLs; no recommendations), Ahrefs (audit 100%,
+  0 errors).
 
 ## Log
 
