@@ -118,10 +118,11 @@ Live checks against https://tunnelward.com/, redirect-following off:
   sp=reject`, MX `0 .` (2026-12-07).
 - [x] `/.well-known/security.txt`: Canonical, Contact, Expires
   2027-12-06, Policy, Preferred-Languages (2026-12-07).
-- [ ] `/security.txt`: ssg wrote it empty, live since v0.0.1 (200, no
-  body). Fixed in v0.0.5: post-build publishes the committed file at both
-  paths and `regression-test.py` fails on an empty or expired one.
-  Re-check live after the v0.0.5 deploy.
+- [x] `/security.txt`: ssg wrote it empty, live since v0.0.1 (200, no
+  body). Fixed in v0.0.5 (#5): post-build publishes the committed file at
+  both paths and `regression-test.py` fails on an empty or expired one.
+  Live after the v0.0.5 deploy: both paths `200`, 272 bytes, identical
+  (2026-12-07).
 - [x] Sitemap: 21 `<loc>`, each `200`, no redirect, no `noindex`
   (2026-12-07).
 - [x] Deployed tree: 53 live files byte-identical to `docs/` on `main`
