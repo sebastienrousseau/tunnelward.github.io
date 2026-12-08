@@ -36,13 +36,13 @@
     "wordCount": 1111
   },
   {
-    "date": "2026-12-06",
-    "description": "A summary of each Tunnelward release from 0.0.25 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
+    "date": "2026-12-08",
+    "description": "A summary of each Tunnelward release from 0.0.27 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
     "locale": "en-GB",
     "tags": [],
-    "title": "Changelog: Tunnelward releases up to 0.0.25 | Tunnelward",
+    "title": "Changelog: Tunnelward releases up to 0.0.27 | Tunnelward",
     "url": "https://tunnelward.com/changelog/",
-    "wordCount": 1186
+    "wordCount": 1515
   },
   {
     "date": "2026-12-06",
@@ -108,13 +108,13 @@
     "wordCount": 587
   },
   {
-    "date": "2026-12-06",
+    "date": "2026-12-08",
     "description": "What Tunnelward does today, by theme: the tunnel, connector identity, agent policy, audit evidence and operations, with the release each shipped in.",
     "locale": "en-GB",
     "tags": [],
     "title": "Features: tunnel, identity, policy, audit | Tunnelward",
     "url": "https://tunnelward.com/features/",
-    "wordCount": 1328
+    "wordCount": 1468
   },
   {
     "date": "2026-12-06",
@@ -135,13 +135,13 @@
     "wordCount": 294
   },
   {
-    "date": "2026-12-06",
+    "date": "2026-12-08",
     "description": "Tunnelward is a Rust workspace with one crate per concern: what each crate does, its licence, and where to find it on crates.io and docs.rs.",
     "locale": "en-GB",
     "tags": [],
     "title": "Crates: embed a connector or a gateway | Tunnelward",
     "url": "https://tunnelward.com/library/",
-    "wordCount": 640
+    "wordCount": 681
   },
   {
     "date": "2026-12-06",
@@ -168,7 +168,7 @@
     "tags": [],
     "title": "Roadmap: what comes before 0.1.0 | Tunnelward",
     "url": "https://tunnelward.com/roadmap/",
-    "wordCount": 496
+    "wordCount": 499
   },
   {
     "date": "2026-12-06",

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# Semantic Version: v0.0.2
+# Semantic Version: v0.0.27
 .PHONY: all build audit test contrast validate compress prune clean help
 
 all: build
@@ -9,7 +9,7 @@ help:
 	@echo "  make build      - Compile static site using Rust static-site-generator"
 	@echo "  make audit      - Run WCAG 2.2 AAA and regression tests"
 	@echo "  make contrast   - Verify color tokens against WCAG 2.2 AAA math ratios"
-	@echo "  make validate   - Validate Markdown frontmatter schema integrity"
+	@echo "  make validate   - Validate frontmatter and the one-version rule"
 	@echo "  make clean      - Remove build artifacts and temporary files"
 
 build:
@@ -31,6 +31,7 @@ contrast:
 
 validate:
 	@/usr/bin/python3 scripts/validate-frontmatter.py
+	@/usr/bin/python3 scripts/check-version.py
 
 clean:
 	@rm -rf public docs dist .cache coverage *.log

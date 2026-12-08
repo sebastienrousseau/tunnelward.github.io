@@ -4,7 +4,7 @@ short_name: "Tunnelward"
 title: "Crates: embed a connector or a gateway | Tunnelward"
 description: "Tunnelward is a Rust workspace with one crate per concern: what each crate does, its licence, and where to find it on crates.io and docs.rs."
 author: "Sebastien Rousseau"
-date: "2026-12-06"
+date: "2026-12-08"
 language: "en-GB"
 layout: "page"
 og_card: "library"
@@ -69,10 +69,13 @@ on a GPL one (`scripts/licence-boundary.sh`).
 
 ## Beyond Rust
 
-The repository also carries agent helpers for gateway-blind mode
-(experimental) in TypeScript, for Node (browsers through kyberlib-wasm,
-not yet tested in a browser), and in Java
-(`sdk/*/blind`), and a Java Testcontainers module
+The repository also carries SDKs for agents in TypeScript, Java and
+.NET. Each verifies a gateway's signed receipts offline (`sdk/*/receipt`,
+and `Receipt.Verify` in .NET) and seals tool calls for gateway-blind
+mode (experimental; `sdk/*/blind`, and `Blind.SealCall` in .NET). The
+TypeScript SDK runs on Node (browsers through kyberlib-wasm, not yet
+tested in a browser); the .NET SDK needs .NET 10 on Windows, or on Linux
+with OpenSSL 3.5. There is also a Java Testcontainers module
 (`sdk/java/testcontainers`, MIT OR Apache-2.0) that starts a gateway
 and a connector with a throwaway PKI for integration tests.
 

@@ -1,10 +1,10 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.25 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.25 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.27 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.27 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
-date: "2026-12-06"
+date: "2026-12-08"
 language: "en-GB"
 layout: "page"
 og_card: "changelog"
@@ -27,6 +27,45 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.27
+
+- **A .NET SDK.** The `Tunnelward` package for .NET 10, with no NuGet
+  dependency, checks a gateway's signed receipts offline and seals tool
+  calls for gateway-blind mode, as the TypeScript and Java SDKs do.
+- **Post-quantum from the platform.** ML-DSA and ML-KEM come from
+  Windows, or from OpenSSL 3.5 on Linux. .NET has no Ed25519 or X25519,
+  so the SDK computes them, X25519 in constant time. Where the platform
+  lacks ML-DSA or ML-KEM, macOS included, the SDK refuses rather than
+  rely on the classical half alone.
+- **Checked against the gateway's own crypto.** The .NET verifier gets
+  the same receipts as the other SDKs, the blind helper completes an
+  exchange with the Rust connector, and its Ed25519 and X25519 agree with
+  aws-lc on RFC test vectors, random inputs and edge cases.
+- **One version everywhere.** Every crate, the Helm chart, the operator,
+  every SDK and this website carry the same version, and the gate fails
+  if one differs.
+
+## 0.0.26
+
+- **Check receipts in your own code.** The TypeScript SDK (Node 24.7 or
+  later) and the Java SDK (JDK 25 or later) verify a `tw-receipt`
+  offline: both halves of the composite signature, Ed25519 and
+  ML-DSA-65, as `tunnelward receipt verify` does.
+- **Security fix.** `serde_json` 1.0.157 closes two advisories on
+  stack exhaustion from crafted JSON, which the gateway parses from
+  agents.
+- **Reload and rotate without a restart.** `POST /policy/reload` swaps
+  in certificates, policy and attestation rules at once, or keeps the
+  running set and lists every problem. `POST /keys/rotate` moves the
+  audit log and receipts to a new signing key with no gap in the chain.
+- **Per-route Web Bot Auth rule.** A sensitive route can refuse a
+  failing signature while the others only downgrade it.
+- **Manual page and completions.** `tunnelward man`, completions for
+  bash, zsh, fish and PowerShell, and `make install`.
+- **SLOs, alerts and runbooks.** The Helm chart renders seven Prometheus
+  alerts that defend a per-route availability and latency objective,
+  each linking a runbook.
 
 ## 0.0.25
 
