@@ -31,11 +31,11 @@ keys, a reproducible release build) in 0.0.28, and the identity
 integrations (SPIRE, Vault, OpenBao, cert-manager, guides for
 Keycloak, Entra ID and Okta) with SLSA Build Level 3 in 0.0.29, and
 operations (the Kubernetes Gateway API, Splunk and Sentinel alerts,
-version-skew tests, a multi-region reference architecture) in 0.0.30.
+version-skew tests, a multi-region reference architecture) in 0.0.30,
+and developer experience (the five-minute quickstart, examples, deb,
+rpm, Nix, AUR, Homebrew and winget packages, and the SDKs ready for
+NuGet and Maven Central) in 0.0.31.
 
-- **v0.0.31: developer experience.** A five-minute quickstart, an
-  examples repository, packages for common package managers, and the
-  .NET and Java SDKs on NuGet and Maven Central.
 - **v0.0.32.** The console's accessibility audit, audit search and
   receipt export for disputes, conformance kit 1.0, a bug bounty.
 

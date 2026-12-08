@@ -106,6 +106,8 @@ and the project does not recommend production use yet. See
 | Release binaries built and attested in an isolated workflow: SLSA Build Level 3 | 0.0.29 |
 | Kubernetes Gateway API routes in the Helm chart, tested with cert-manager on a real cluster; Splunk and Microsoft Sentinel alerts on the audit events | 0.0.30 |
 | Upgrades one release apart tested both ways; a reference architecture for several regions | 0.0.30 |
+| A five-minute quickstart and examples, run as written on every change; `tunnelward dev` in front of a stdio MCP server | 0.0.31 |
+| deb and rpm packages, a Nix flake, and AUR, Homebrew and winget files | 0.0.31 |
 | Reload and rotate without a restart: `POST /policy/reload` and `POST /keys/rotate` on the admin API, both audited | 0.0.26 |
 | `tunnelward man`, shell completions for bash, zsh, fish and PowerShell, and `make install` | 0.0.26 |
 | SLOs, seven Prometheus alerts in the Helm chart and a runbook for each | 0.0.26 |
