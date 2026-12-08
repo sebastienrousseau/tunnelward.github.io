@@ -46,7 +46,7 @@ is written to a hash-chained JSON Lines log.
   and rollback with the operator who made it.
 
 Audit checkpoints are not yet anchored to an outside timestamp authority
-(RFC 3161); that is planned for v0.0.36.
+(RFC 3161); that is planned for v0.0.38.
 
 ## Pseudonymisation and minimisation
 

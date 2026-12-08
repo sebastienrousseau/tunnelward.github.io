@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.27 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.27 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.28 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.28 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,21 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.28
+
+- **OpenVEX statements.** Each release carries an OpenVEX document
+  saying, for every advisory the project has dealt with, whether that
+  release is affected. An advisory without a statement, or a `cargo
+  deny` ignore without a written reason, fails the build.
+- **Check a tag yourself.** The keys that sign release tags are
+  published, so `git verify-tag` checks any release offline.
+- **A build anyone can reproduce.** The release binary carries no
+  builder path, and a second builder rebuilds it before each release is
+  published.
+- **Coordinated disclosure.** The security policy states the 90-day
+  window, advisories and CVEs, credit, and safe harbour for good-faith
+  research.
 
 ## 0.0.27
 

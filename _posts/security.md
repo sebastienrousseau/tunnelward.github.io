@@ -4,7 +4,7 @@ short_name: "Tunnelward"
 title: "Security: threat model and supply chain | Tunnelward"
 description: "Tunnelward's security measures, each with what enforces it: TLS 1.3 only, hybrid post-quantum key exchange, no unsafe code, fuzzing and signed releases."
 author: "Sebastien Rousseau"
-date: "2026-12-06"
+date: "2026-12-08"
 language: "en-GB"
 layout: "page"
 og_card: "security"
@@ -112,6 +112,10 @@ Each item names what enforces it, where a check in the repository does.
 - **Every file's licence is machine-readable**, checked by `reuse lint`.
 - **Commits are signed and carry a DCO sign-off**, by the project's policy
   (SECURITY.md); no check in the repository enforces it.
+- **OpenVEX statements** say, for every advisory the project has dealt
+  with, whether a release is affected. The gate refuses an advisory the
+  CHANGELOG names without a statement, and a `cargo deny` ignore without
+  a written `not_affected` reason (`scripts/vex-check.sh`).
 
 ## Verifying a release
 
@@ -123,6 +127,8 @@ carries:
 - a CycloneDX SBOM;
 - SLSA build provenance, also attached to the release as
   `tunnelward-<version>.intoto.jsonl`, so an asset can be checked offline;
+- an OpenVEX document, `tunnelward-<version>.openvex.json`, for the
+  crate and the container image;
 - a multi-arch distroless container image on GHCR, signed with cosign,
   with the crate SBOM attested to it.
 
@@ -145,14 +151,23 @@ cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
   --certificate-identity-regexp '^https://github\.com/sebastienrousseau/tunnelward/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
+# The tag, against the published signing keys (from a clone)
+git -c gpg.ssh.allowedSignersFile=docs/security/allowed_signers \
+  verify-tag v<version>
+
 # The container image
 cosign verify ghcr.io/sebastienrousseau/tunnelward:<version> \
   --certificate-identity-regexp '^https://github\.com/sebastienrousseau/tunnelward/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-The roadmap plans builds reproduced by a second builder, SLSA Build
-Level 3, OpenVEX statements and `security.txt` for v0.0.26.
+The release build maps the builder's paths to fixed names
+(`scripts/release-build.sh`), so two builders give the same binary, and
+a second builder rebuilds the Linux binary before each release is
+published. Reports go through the
+[security policy](https://github.com/sebastienrousseau/tunnelward/blob/main/SECURITY.md),
+whose contacts are also in [security.txt](/.well-known/security.txt).
+SLSA Build Level 3 is planned for v0.0.29.
 
 ## What does Tunnelward defend against?
 
@@ -177,11 +192,11 @@ the model's own behaviour, and the target service's own logic.
 | Spoofing a connector | Built |
 | Admitting an untested server | Built |
 | Rug pull (a reviewed tool comes back rewritten) | Built |
-| Tool poisoning | Policy and approval built; metadata checks planned (v0.0.31) |
-| Tool squatting and shadowing | Ownership built; name checks planned (v0.0.31) |
-| Injection through results | Planned (v0.0.32) |
+| Tool poisoning | Policy and approval built; metadata checks planned (v0.0.33) |
+| Tool squatting and shadowing | Ownership built; name checks planned (v0.0.33) |
+| Injection through results | Planned (v0.0.34) |
 | Tampering in transit | Built |
-| Tampering by a compromised gateway | Blind mode built (experimental); signed answers planned (v0.0.36) |
+| Tampering by a compromised gateway | Blind mode built (experimental); signed answers planned (v0.0.38) |
 | Repudiation | Built |
 | Harvest now, decrypt later | Built |
 | Disclosure to the gateway operator | Built, experimental |
@@ -190,10 +205,10 @@ the model's own behaviour, and the target service's own logic.
 | Choosing one's own address | Built |
 | Token replay | Built |
 | Elevation of privilege | Built |
-| Delegation confusion | Subject and client built; delegation planned (v0.0.33) |
+| Delegation confusion | Subject and client built; delegation planned (v0.0.35) |
 | Abuse through allowed tools | Built |
-| Credential exposure | Forwarding rule built; injection planned (v0.0.34) |
-| Denial of service | Built; per-identity limits planned (v0.0.33) |
+| Credential exposure | Forwarding rule built; injection planned (v0.0.36) |
+| Denial of service | Built; per-identity limits planned (v0.0.35) |
 | A stolen connector key | Built |
 
 ### Known gaps
@@ -202,9 +217,9 @@ the model's own behaviour, and the target service's own logic.
   until it expires (at most one lifetime). SVIDs are short-lived, 3,600 s
   by default.
 - passmcp statements name the server, not its tools, so an attestation
-  cannot pin the tool set yet (planned, v0.0.35).
+  cannot pin the tool set yet (planned, v0.0.37).
 - Audit checkpoints are signed but not anchored to an outside timestamp
-  authority (RFC 3161, planned, v0.0.36).
+  authority (RFC 3161, planned, v0.0.38).
 - No formal model of the register handshake or gateway-blind mode.
 - Gateway-blind mode is experimental. Its HPKE and X-Wing code is
   written in this repository over aws-lc-rs primitives, and is the only
