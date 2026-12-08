@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.30 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.30 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.31 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.31 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,23 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.31
+
+- **A five-minute quickstart.** A stdio MCP server behind the tunnel
+  with `tunnelward dev -- python3 server.py`, a tool call through it,
+  an agent connected and the signed audit log checked; CI runs the
+  page as written.
+- **Examples you can copy**, each run on every change: a one-tool MCP
+  server, and a gateway and connector with mutual TLS and a tested
+  tool policy.
+- **Packages.** `.deb` and `.rpm` for x86_64 and aarch64, built
+  in-house and reproducible, and a Nix flake; AUR, Homebrew and winget
+  files ready to submit, each installed and run in its distribution
+  first.
+- **SDKs ready for NuGet and Maven Central**, waiting for the registry
+  accounts.
+- **Fixed:** `tunnelward <command> --help` failed; it prints the usage.
 
 ## 0.0.30
 
