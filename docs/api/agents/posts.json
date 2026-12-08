@@ -37,12 +37,12 @@
   },
   {
     "date": "2026-12-08",
-    "description": "A summary of each Tunnelward release from 0.0.28 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
+    "description": "A summary of each Tunnelward release from 0.0.29 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
     "locale": "en-GB",
     "tags": [],
-    "title": "Changelog: Tunnelward releases up to 0.0.28 | Tunnelward",
+    "title": "Changelog: Tunnelward releases up to 0.0.29 | Tunnelward",
     "url": "https://tunnelward.com/changelog/",
-    "wordCount": 1621
+    "wordCount": 1721
   },
   {
     "date": "2026-12-06",
@@ -114,7 +114,7 @@
     "tags": [],
     "title": "Features: tunnel, identity, policy, audit | Tunnelward",
     "url": "https://tunnelward.com/features/",
-    "wordCount": 1502
+    "wordCount": 1548
   },
   {
     "date": "2026-12-06",
@@ -168,7 +168,7 @@
     "tags": [],
     "title": "Roadmap: what comes before 0.1.0 | Tunnelward",
     "url": "https://tunnelward.com/roadmap/",
-    "wordCount": 506
+    "wordCount": 498
   },
   {
     "date": "2026-12-08",
@@ -177,7 +177,7 @@
     "tags": [],
     "title": "Security: threat model and supply chain | Tunnelward",
     "url": "https://tunnelward.com/security/",
-    "wordCount": 1622
+    "wordCount": 1668
   },
   {
     "date": "2026-12-06",

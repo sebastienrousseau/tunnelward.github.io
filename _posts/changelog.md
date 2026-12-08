@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.28 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.28 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.29 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.29 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,20 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.29
+
+- **Connector certificates from Vault and OpenBao.** A PKI role signs
+  the connector's own request, so its key never leaves it, and the
+  connector renews before expiry. Tested against Vault, OpenBao and
+  SPIRE servers in CI.
+- **Agents' tokens from Okta and Entra ID**, alongside Keycloak, with a
+  manual chapter for each provider.
+- **SLSA Build Level 3.** Release binaries are built and attested in an
+  isolated workflow, which their provenance names.
+- **Fixed:** a connector started beside a SPIRE agent that had not yet
+  synced its entry failed at start; it now waits for its first
+  certificate.
 
 ## 0.0.28
 

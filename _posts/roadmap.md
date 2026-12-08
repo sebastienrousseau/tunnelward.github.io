@@ -26,12 +26,11 @@ to the version, and the roadmap gives release numbers, not dates.
 
 The readiness phase runs from v0.0.29 to v0.0.32. Signed-receipt
 verification in the TypeScript and Java SDKs shipped in 0.0.26, the
-.NET SDK in 0.0.27, and the supply-chain work (OpenVEX, published
-signing keys, a reproducible release build) in 0.0.28.
+.NET SDK in 0.0.27, the supply-chain work (OpenVEX, published signing
+keys, a reproducible release build) in 0.0.28, and the identity
+integrations (SPIRE, Vault, OpenBao, cert-manager, guides for
+Keycloak, Entra ID and Okta) with SLSA Build Level 3 in 0.0.29.
 
-- **v0.0.29: identity integrations.** SPIRE, cert-manager and Vault, and
-  tested OAuth guides for Entra ID, Okta and Keycloak; SLSA Build Level
-  3, building releases in an isolated reusable workflow.
 - **v0.0.30: operations.** The Kubernetes Gateway API, Splunk and
   Sentinel content, a multi-region reference architecture, version-skew
   tests. SLOs and runbooks shipped early, in 0.0.26.
