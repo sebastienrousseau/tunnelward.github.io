@@ -139,7 +139,12 @@ stored token) once that is enabled for the repository.
 ### Verify it yourself
 
 ```bash
-# An asset, against GitHub's attestation store
+# A binary, built and attested in the isolated build workflow
+gh attestation verify tunnelward-<version>-<target>.tar.gz \
+  --owner sebastienrousseau \
+  --signer-workflow sebastienrousseau/tunnelward/.github/workflows/build.yml
+
+# Any other asset, against GitHub's attestation store
 gh attestation verify --owner sebastienrousseau <file>
 
 # The same asset, offline from the attached provenance
@@ -167,7 +172,9 @@ a second builder rebuilds the Linux binary before each release is
 published. Reports go through the
 [security policy](https://github.com/sebastienrousseau/tunnelward/blob/main/SECURITY.md),
 whose contacts are also in [security.txt](/.well-known/security.txt).
-SLSA Build Level 3 is planned for v0.0.29.
+From 0.0.29 the binaries are built and attested in a reusable workflow
+that the release workflow calls and cannot change (SLSA Build Level 3),
+so `--signer-workflow` proves a binary came from it.
 
 ## What does Tunnelward defend against?
 

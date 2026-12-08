@@ -102,6 +102,8 @@ and the project does not recommend production use yet. See
 | Kubernetes operator (alpha): `tunnelward operator` keeps `TunnelwardGateway` resources running, and leaves the running gateway as it is when a change fails its checks | 0.0.21 |
 | Each release carries its signed SLSA provenance as an asset, so a binary is checked with `gh attestation verify --bundle` | 0.0.24 |
 | Supply-chain evidence: an OpenVEX document per release, the release signing keys published, and a release build that carries no builder path and is rebuilt by a second builder before publishing | 0.0.28 |
+| Connector certificates from SPIRE, Vault or OpenBao, or cert-manager, the first three tested against the real servers; agents' tokens from Keycloak, Entra ID and Okta | 0.0.29 |
+| Release binaries built and attested in an isolated workflow: SLSA Build Level 3 | 0.0.29 |
 | Reload and rotate without a restart: `POST /policy/reload` and `POST /keys/rotate` on the admin API, both audited | 0.0.26 |
 | `tunnelward man`, shell completions for bash, zsh, fish and PowerShell, and `make install` | 0.0.26 |
 | SLOs, seven Prometheus alerts in the Helm chart and a runbook for each | 0.0.26 |
