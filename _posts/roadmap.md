@@ -29,11 +29,10 @@ verification in the TypeScript and Java SDKs shipped in 0.0.26, the
 .NET SDK in 0.0.27, the supply-chain work (OpenVEX, published signing
 keys, a reproducible release build) in 0.0.28, and the identity
 integrations (SPIRE, Vault, OpenBao, cert-manager, guides for
-Keycloak, Entra ID and Okta) with SLSA Build Level 3 in 0.0.29.
+Keycloak, Entra ID and Okta) with SLSA Build Level 3 in 0.0.29, and
+operations (the Kubernetes Gateway API, Splunk and Sentinel alerts,
+version-skew tests, a multi-region reference architecture) in 0.0.30.
 
-- **v0.0.30: operations.** The Kubernetes Gateway API, Splunk and
-  Sentinel content, a multi-region reference architecture, version-skew
-  tests. SLOs and runbooks shipped early, in 0.0.26.
 - **v0.0.31: developer experience.** A five-minute quickstart, an
   examples repository, packages for common package managers, and the
   .NET and Java SDKs on NuGet and Maven Central.

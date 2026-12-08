@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.29 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.29 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.30 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.30 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,20 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.30
+
+- **Kubernetes Gateway API.** The Helm chart attaches the gateway to a
+  Gateway you run, passing connectors' mutual TLS through to it. Tested
+  on a real cluster with cert-manager issuing and renewing connector
+  certificates.
+- **Splunk and Microsoft Sentinel alerts** on the gateway's audit
+  events, six for each, kept in step with what the gateway exports.
+- **Upgrades one release apart, tested** in both directions on every
+  change, and a reference architecture for several regions.
+- **The Keycloak guide tested against a real Keycloak.**
+- **Fixed:** the audit export to a SIEM dropped each request's risk
+  score; it now carries it.
 
 ## 0.0.29
 
