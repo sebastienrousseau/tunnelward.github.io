@@ -24,21 +24,21 @@ to the version, and the roadmap gives release numbers, not dates.
 
 ## Readiness
 
-The roadmap's readiness phase runs from v0.0.25 to v0.0.30. It lists a
-.NET SDK (connector and gateway-blind helper) and signed-receipt
-verification in every SDK under v0.0.25; the CHANGELOG's entry for the
-0.0.25 release does not include them.
+The readiness phase runs from v0.0.28 to v0.0.32. Signed-receipt
+verification in the TypeScript and Java SDKs shipped in 0.0.26, and the
+.NET SDK in 0.0.27.
 
-- **v0.0.26: supply chain.** Builds reproduced by a second builder, SLSA
+- **v0.0.28: supply chain.** Builds reproduced by a second builder, SLSA
   Build Level 3, OpenVEX statements, `security.txt`.
-- **v0.0.27: identity integrations.** SPIRE, cert-manager and Vault, and
+- **v0.0.29: identity integrations.** SPIRE, cert-manager and Vault, and
   tested OAuth guides for Entra ID, Okta and Keycloak.
-- **v0.0.28: operations.** The Kubernetes Gateway API, Splunk and
+- **v0.0.30: operations.** The Kubernetes Gateway API, Splunk and
   Sentinel content, a multi-region reference architecture, version-skew
-  tests, SLOs and runbooks.
-- **v0.0.29: developer experience.** A five-minute quickstart, an
-  examples repository, packages for common package managers.
-- **v0.0.30.** The console's accessibility audit, audit search and
+  tests. SLOs and runbooks shipped early, in 0.0.26.
+- **v0.0.31: developer experience.** A five-minute quickstart, an
+  examples repository, packages for common package managers, and the
+  .NET and Java SDKs on NuGet and Maven Central.
+- **v0.0.32.** The console's accessibility audit, audit search and
   receipt export for disputes, conformance kit 1.0, a bug bounty.
 
 ## Tool trust and delegated identity
@@ -47,26 +47,26 @@ From a review of the research on MCP security: enforcement belongs
 outside the model, so each of these is a deterministic check at the
 gateway or connector.
 
-- **v0.0.31.** Tool-metadata checks at registration (hidden
+- **v0.0.33.** Tool-metadata checks at registration (hidden
   instructions, URLs, encoded content, hidden Unicode), with a published
   false-positive rate; tool names normalised, and the same tool name on
   two routes refused.
-- **v0.0.32.** The same checks on tool results.
-- **v0.0.33.** Delegated identity: an agent acting for a user (OAuth
+- **v0.0.34.** The same checks on tool results.
+- **v0.0.35.** Delegated identity: an agent acting for a user (OAuth
   token exchange, RFC 8693), user and service personas, the agent never
   exceeding its user; per-identity rate limits.
-- **v0.0.34.** The connector attaches downstream credentials itself, so
+- **v0.0.36.** The connector attaches downstream credentials itself, so
   agents never hold them; agents see only the tools they may call.
-- **v0.0.35.** Attestations that name the tool set, signing keys scoped
+- **v0.0.37.** Attestations that name the tool set, signing keys scoped
   to routes and sensitivity levels, sensitivity labels on tools.
-- **v0.0.36.** Connector-signed answers in call receipts; external
+- **v0.0.38.** Connector-signed answers in call receipts; external
   timestamps on audit checkpoints; a cryptographic bill of materials.
 
 Several of these close gaps the [threat model](/security/) names today:
-tool poisoning and squatting (v0.0.31), injection through results
-(v0.0.32), delegation confusion (v0.0.33), credential exposure (v0.0.34),
-attestations that cannot pin the tool set (v0.0.35), and tampering by a
-compromised gateway and unanchored audit checkpoints (v0.0.36).
+tool poisoning and squatting (v0.0.33), injection through results
+(v0.0.34), delegation confusion (v0.0.35), credential exposure (v0.0.36),
+attestations that cannot pin the tool set (v0.0.37), and tampering by a
+compromised gateway and unanchored audit checkpoints (v0.0.38).
 
 ## Later
 

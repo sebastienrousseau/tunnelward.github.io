@@ -4,7 +4,7 @@ short_name: "Tunnelward"
 title: "Features: tunnel, identity, policy, audit | Tunnelward"
 description: "What Tunnelward does today, by theme: the tunnel, connector identity, agent policy, audit evidence and operations, with the release each shipped in."
 author: "Sebastien Rousseau"
-date: "2026-12-06"
+date: "2026-12-08"
 language: "en-GB"
 layout: "page"
 og_card: "features"
@@ -70,6 +70,7 @@ and the project does not recommend production use yet. See
 | Approval of high-impact calls: a person approves exactly that call through MCP's URL elicitation and an OIDC sign-in, and the approved call runs once | 0.0.20 |
 | Gateway-blind mode (experimental): an agent seals a tool call's arguments to the connector's key (HPKE with X-Wing); the gateway routes, polices and audits by tool name without reading them | 0.0.22 |
 | Policy shadow mode: `shadow` paths forward what the policy would deny and log why (`would_deny`) | 0.0.23 |
+| Per-route Web Bot Auth rule: a sensitive route refuses a failing agent signature while the others downgrade it | 0.0.26 |
 
 ## Audit and evidence
 
@@ -81,6 +82,8 @@ and the project does not recommend production use yet. See
 | Call receipts: an opt-in signed `tw-receipt` on every answer, checked offline with `tunnelward receipt verify` | 0.0.14 |
 | SIEM export: each audit entry as its OCSF event, live, to syslog (RFC 5424 over TLS) and OTLP logs, through a bounded queue that drops and counts rather than slow the log | 0.0.20 |
 | Crypto inventory: `tunnelward crypto report` lists each connector connection's TLS version, key exchange, cipher suite and certificate key | 0.0.20 |
+| Receipt verifiers in the SDKs: TypeScript (Node 24.7 or later) and Java (JDK 25 or later) check a `tw-receipt` offline, both halves of the composite signature | 0.0.26 |
+| A .NET SDK (.NET 10, no NuGet dependency): receipt verification and the agent side of gateway-blind mode; ML-DSA and ML-KEM from the platform, Ed25519 and X25519 checked against aws-lc | 0.0.27 |
 
 ## Operations
 
@@ -98,6 +101,9 @@ and the project does not recommend production use yet. See
 | A Java Testcontainers module that starts a gateway and a connector with a throwaway PKI | 0.0.17 |
 | Kubernetes operator (alpha): `tunnelward operator` keeps `TunnelwardGateway` resources running, and leaves the running gateway as it is when a change fails its checks | 0.0.21 |
 | Each release carries its signed SLSA provenance as an asset, so a binary is checked with `gh attestation verify --bundle` | 0.0.24 |
+| Reload and rotate without a restart: `POST /policy/reload` and `POST /keys/rotate` on the admin API, both audited | 0.0.26 |
+| `tunnelward man`, shell completions for bash, zsh, fish and PowerShell, and `make install` | 0.0.26 |
+| SLOs, seven Prometheus alerts in the Helm chart and a runbook for each | 0.0.26 |
 
 ## What it is not
 

@@ -35,7 +35,7 @@ attestations Tunnelward checks.
 | **Language** | Rust, 2024 edition |
 | **Minimum Rust version** | 1.89 |
 | **Licences** | GPL-3.0-only for the gateway and the binary; MIT OR Apache-2.0 for the connector and SDK crates |
-| **Latest release** | [0.0.25](https://crates.io/crates/tunnelward/0.0.25), 6 December 2026 |
+| **Latest release** | [0.0.27](https://crates.io/crates/tunnelward/0.0.27), 8 December 2026 |
 | **Status** | Pre-0.1.0: not yet for production |
 | **Source** | [github.com/sebastienrousseau/tunnelward](https://github.com/sebastienrousseau/tunnelward) |
 | **Security policy** | [SECURITY.md](https://github.com/sebastienrousseau/tunnelward/blob/main/SECURITY.md) |
