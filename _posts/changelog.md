@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.31 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.31 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.32 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.32 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,22 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.32
+
+- **Audit search.** `tunnelward audit search` finds requests by tool,
+  client, decision, error or time, from a log it has verified first.
+- **Dispute bundles.** `tunnelward audit dispute` gives a caller the
+  evidence for one request, which they check offline with the
+  gateway's public key.
+- **A read-only console** on the admin listener: connectors, routes,
+  audit search and dispute bundles, plain HTML with no script, checked
+  against WCAG 2.2 AA with axe-core and a keyboard pass on every
+  change.
+- **Conformance kit 1.0**, with permanent check ids and a versioned
+  JSON report.
+- **Signed rpms**, and NuGet, Maven Central and AUR publishing from the
+  release workflow once the registry accounts are set up.
 
 ## 0.0.31
 

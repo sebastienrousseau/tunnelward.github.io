@@ -108,6 +108,8 @@ and the project does not recommend production use yet. See
 | Upgrades one release apart tested both ways; a reference architecture for several regions | 0.0.30 |
 | A five-minute quickstart and examples, run as written on every change; `tunnelward dev` in front of a stdio MCP server | 0.0.31 |
 | deb and rpm packages, a Nix flake, and AUR, Homebrew and winget files | 0.0.31 |
+| Audit search and dispute bundles anyone can check offline; a read-only console checked against WCAG 2.2 AA | 0.0.32 |
+| Conformance kit 1.0: permanent check ids and a versioned report | 0.0.32 |
 | Reload and rotate without a restart: `POST /policy/reload` and `POST /keys/rotate` on the admin API, both audited | 0.0.26 |
 | `tunnelward man`, shell completions for bash, zsh, fish and PowerShell, and `make install` | 0.0.26 |
 | SLOs, seven Prometheus alerts in the Helm chart and a runbook for each | 0.0.26 |
