@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.36 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.36 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.37 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.37 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,16 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.37
+
+- **Agents see only the tools they may call.** With `filter_lists` in
+  the policy, the gateway answers a tool list with only the tools that
+  caller may use, so neither the agent nor an instruction hidden in
+  what it reads learns of the rest.
+- **The connector holds the downstream key.** A server's API key lives
+  on the connector's host, from a file or a Vault or OpenBao secret,
+  rotated without a restart; agents hold only their gateway token.
 
 ## 0.0.36
 

@@ -54,8 +54,8 @@ gateway or connector.
   client acting for itself, and a rate limit per OAuth client.
 - **v0.0.36 (shipped).** Result findings in the audit log, and the
   result checks measured on text they were not tuned on.
-- **v0.0.37.** The connector attaches downstream credentials itself, so
-  agents never hold them; agents see only the tools they may call.
+- **v0.0.37 (shipped).** The connector holds the downstream key, so
+  agents never do; agents see only the tools they may call.
 - **v0.0.38.** Attestations that name the tool set, signing keys scoped
   to routes and sensitivity levels, sensitivity labels on tools;
   connector-signed answers in call receipts; external timestamps on
