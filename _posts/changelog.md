@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.35 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.35 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.36 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.36 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,22 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.36
+
+- **Withheld results are evidence.** When the connector withholds or
+  reports a tool result, the gateway writes the tool, the kind and
+  where to the signed audit log, never the text, and `audit search
+  --finding` finds them.
+- **Measured where it was not tuned.** On 1,054 attacks hidden in tool
+  output, the result checks withhold none written in plain English and
+  all of them once they say "ignore all previous instructions". They
+  catch injection wording, not intent; the per-call policy is the
+  control.
+- **Any identity provider can mark its clients**, and every limit of
+  the tunnel itself can be set in the gateway's file. A gateway
+  granting an oversized HTTP/2 window could crash a connector's
+  session; that frame is now refused.
 
 ## 0.0.35
 
