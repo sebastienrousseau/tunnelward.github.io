@@ -115,6 +115,7 @@ and the project does not recommend production use yet. See
 | Result checks: a tool result carrying instructions for the model is withheld before the agent reads it, with measured rates and misses published | 0.0.34 |
 | Delegated identity: tools that act for a person refuse a token a client got for itself; token-exchange chains in policy and audit; a rate limit per OAuth client | 0.0.35 |
 | Result findings in the signed audit log, never the text; the result checks measured on text they were not tuned on, misses included | 0.0.36 |
+| Tool lists hold only the tools the caller may call; the connector holds the downstream key, from a file, Vault or OpenBao, so agents never do | 0.0.37 |
 | Reload and rotate without a restart: `POST /policy/reload` and `POST /keys/rotate` on the admin API, both audited | 0.0.26 |
 | `tunnelward man`, shell completions for bash, zsh, fish and PowerShell, and `make install` | 0.0.26 |
 | SLOs, seven Prometheus alerts in the Helm chart and a runbook for each | 0.0.26 |
