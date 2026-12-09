@@ -24,7 +24,7 @@ to the version, and the roadmap gives release numbers, not dates.
 
 ## Readiness
 
-The readiness phase runs from v0.0.29 to v0.0.32. Signed-receipt
+The readiness phase ran from v0.0.29 to v0.0.32. Signed-receipt
 verification in the TypeScript and Java SDKs shipped in 0.0.26, the
 .NET SDK in 0.0.27, the supply-chain work (OpenVEX, published signing
 keys, a reproducible release build) in 0.0.28, and the identity
@@ -34,10 +34,9 @@ operations (the Kubernetes Gateway API, Splunk and Sentinel alerts,
 version-skew tests, a multi-region reference architecture) in 0.0.30,
 and developer experience (the five-minute quickstart, examples, deb,
 rpm, Nix, AUR, Homebrew and winget packages, and the SDKs ready for
-NuGet and Maven Central) in 0.0.31.
-
-- **v0.0.32.** The console's accessibility audit, audit search and
-  receipt export for disputes, conformance kit 1.0, a bug bounty.
+NuGet and Maven Central) in 0.0.31, and audit search, dispute
+bundles, a read-only console checked against WCAG 2.2 AA, conformance
+kit 1.0 and registry publishing in 0.0.32.
 
 ## Tool trust and delegated identity
 
