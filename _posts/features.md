@@ -110,6 +110,8 @@ and the project does not recommend production use yet. See
 | deb and rpm packages, a Nix flake, and AUR, Homebrew and winget files | 0.0.31 |
 | Audit search and dispute bundles anyone can check offline; a read-only console checked against WCAG 2.2 AA | 0.0.32 |
 | Conformance kit 1.0: permanent check ids and a versioned report | 0.0.32 |
+| Tool checks: a server whose tools hide instructions for the model is refused, with measured rates published | 0.0.33 |
+| A tool name served on one route only, so one server cannot shadow another's tool | 0.0.33 |
 | Reload and rotate without a restart: `POST /policy/reload` and `POST /keys/rotate` on the admin API, both audited | 0.0.26 |
 | `tunnelward man`, shell completions for bash, zsh, fish and PowerShell, and `make install` | 0.0.26 |
 | SLOs, seven Prometheus alerts in the Helm chart and a runbook for each | 0.0.26 |

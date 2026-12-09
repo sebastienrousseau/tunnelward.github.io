@@ -44,7 +44,7 @@ From a review of the research on MCP security: enforcement belongs
 outside the model, so each of these is a deterministic check at the
 gateway or connector.
 
-- **v0.0.33.** Tool-metadata checks at registration (hidden
+- **v0.0.33 (shipped).** Tool-metadata checks at registration (hidden
   instructions, URLs, encoded content, hidden Unicode), with a published
   false-positive rate; tool names normalised, and the same tool name on
   two routes refused.

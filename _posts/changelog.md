@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.32 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.32 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.33 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.33 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,21 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.33
+
+- **Tool checks.** The connector reads every tool its MCP server lists
+  for hidden Unicode, instructions aimed at the model, prompt markup,
+  key file names and encoded text, and refuses to serve a server that
+  carries them.
+- **One tool name, one route.** On the new protocol `tw/2` the gateway
+  refuses a tool that another route serves with another definition
+  under a name that reads the same.
+- **Measured rates**, published with what the checks miss: no false
+  refusal in 56 ordinary tools, 24 of 24 poisoned tools refused, on
+  corpora the rules were tuned on.
+- **`tunnelward tools check`** vets a saved tool list before a server
+  is served.
 
 ## 0.0.32
 
