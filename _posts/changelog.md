@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.33 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.33 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.34 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.34 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,21 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.34
+
+- **Result checks.** The connector reads every tool result before the
+  agent does and withholds one that carries hidden Unicode or
+  instructions aimed at the model, from whatever the tool read: a web
+  page, an email, an issue.
+- **Measured, misses included**: 17 of 24 poisoned results withheld,
+  1 of 40 ordinary results withheld (a page that quotes attacks), none
+  of the MCP reference server's 15 answers. Six of the seven that pass
+  are plain, polite English.
+- **Encoded instructions** in base64, hex or escapes are read as
+  instructions, in tool definitions and results alike.
+- **`tunnelward tools check-results`** shows what a connector would
+  withhold from saved answers.
 
 ## 0.0.33
 
