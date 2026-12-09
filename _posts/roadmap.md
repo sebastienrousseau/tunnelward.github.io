@@ -48,7 +48,7 @@ gateway or connector.
   instructions, URLs, encoded content, hidden Unicode), with a published
   false-positive rate; tool names normalised, and the same tool name on
   two routes refused.
-- **v0.0.34.** The same checks on tool results.
+- **v0.0.34 (shipped).** The same checks on tool results.
 - **v0.0.35.** Delegated identity: an agent acting for a user (OAuth
   token exchange, RFC 8693), user and service personas, the agent never
   exceeding its user; per-identity rate limits.
