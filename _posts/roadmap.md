@@ -52,17 +52,19 @@ gateway or connector.
 - **v0.0.35 (shipped).** Delegated identity: an agent acting for a
   user (OAuth token exchange, RFC 8693), tools for a user refused to a
   client acting for itself, and a rate limit per OAuth client.
-- **v0.0.36.** The connector attaches downstream credentials itself, so
+- **v0.0.36 (shipped).** Result findings in the audit log, and the
+  result checks measured on text they were not tuned on.
+- **v0.0.37.** The connector attaches downstream credentials itself, so
   agents never hold them; agents see only the tools they may call.
-- **v0.0.37.** Attestations that name the tool set, signing keys scoped
-  to routes and sensitivity levels, sensitivity labels on tools.
-- **v0.0.38.** Connector-signed answers in call receipts; external
-  timestamps on audit checkpoints; a cryptographic bill of materials.
+- **v0.0.38.** Attestations that name the tool set, signing keys scoped
+  to routes and sensitivity levels, sensitivity labels on tools;
+  connector-signed answers in call receipts; external timestamps on
+  audit checkpoints; a cryptographic bill of materials.
 
 Several of these close gaps the [threat model](/security/) names today:
 tool poisoning and squatting (v0.0.33), injection through results
-(v0.0.34), delegation confusion (v0.0.35), credential exposure (v0.0.36),
-attestations that cannot pin the tool set (v0.0.37), and tampering by a
+(v0.0.34), delegation confusion (v0.0.35), credential exposure (v0.0.37),
+and attestations that cannot pin the tool set, tampering by a
 compromised gateway and unanchored audit checkpoints (v0.0.38).
 
 ## Later
