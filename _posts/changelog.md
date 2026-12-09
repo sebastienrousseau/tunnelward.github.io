@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.34 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.34 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.35 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.35 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,18 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.35
+
+- **Tools that act for a person need a person.** A policy can mark the
+  tools that send someone's email or move their money; a token a
+  client got for itself, or a call with no token, cannot reach them.
+- **Who the agent acts for.** The gateway reads OAuth token-exchange
+  chains (RFC 8693), refuses one that is too long, lets rules name the
+  acting agent, and records the person and each agent in the audit log
+  as pseudonyms.
+- **A budget per OAuth client**, whatever address its calls come from,
+  and every ingress limit can now be set in the gateway's file.
 
 ## 0.0.34
 

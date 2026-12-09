@@ -49,9 +49,9 @@ gateway or connector.
   false-positive rate; tool names normalised, and the same tool name on
   two routes refused.
 - **v0.0.34 (shipped).** The same checks on tool results.
-- **v0.0.35.** Delegated identity: an agent acting for a user (OAuth
-  token exchange, RFC 8693), user and service personas, the agent never
-  exceeding its user; per-identity rate limits.
+- **v0.0.35 (shipped).** Delegated identity: an agent acting for a
+  user (OAuth token exchange, RFC 8693), tools for a user refused to a
+  client acting for itself, and a rate limit per OAuth client.
 - **v0.0.36.** The connector attaches downstream credentials itself, so
   agents never hold them; agents see only the tools they may call.
 - **v0.0.37.** Attestations that name the tool set, signing keys scoped
