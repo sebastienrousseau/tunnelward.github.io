@@ -56,16 +56,21 @@ gateway or connector.
   result checks measured on text they were not tuned on.
 - **v0.0.37 (shipped).** The connector holds the downstream key, so
   agents never do; agents see only the tools they may call.
-- **v0.0.38.** Attestations that name the tool set, signing keys scoped
-  to routes and sensitivity levels, sensitivity labels on tools;
-  connector-signed answers in call receipts; external timestamps on
-  audit checkpoints; a cryptographic bill of materials.
+- **v0.0.38 (shipped).** Answers the connector signs, beside the
+  gateway's receipts; signing keys scoped to routes; MCP's 2026-07-28
+  revision through the gateway and the connector.
+- **When what they need exists.** Attestations that name the tool set
+  and sensitivity labels on tools wait for a passmcp release that names
+  each tool's digest; external timestamps on audit checkpoints wait for
+  the choice of a timestamp authority; a cryptographic bill of
+  materials.
 
 Several of these close gaps the [threat model](/security/) names today:
 tool poisoning and squatting (v0.0.33), injection through results
 (v0.0.34), delegation confusion (v0.0.35), credential exposure (v0.0.37),
-and attestations that cannot pin the tool set, tampering by a
-compromised gateway and unanchored audit checkpoints (v0.0.38).
+and tampering by a compromised gateway with the answers it passes on
+(v0.0.38); attestations that cannot pin the tool set and unanchored
+audit checkpoints remain.
 
 ## Later
 
