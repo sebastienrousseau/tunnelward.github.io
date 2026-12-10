@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, rec",
+  "display": "standalone",
+  "icons": [],
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": null
+}

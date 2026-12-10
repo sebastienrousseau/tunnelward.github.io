@@ -191,4 +191,4 @@ for their requests to finish, stop them, then turn the peer back
 (`POST /drain?peer=<ip>`).
 
 More, by task, in the
-[user manual](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/README.md).
+[user manual](/docs/).

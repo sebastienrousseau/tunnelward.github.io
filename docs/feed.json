@@ -83,13 +83,13 @@
           "name": "Sebastien Rousseau"
         }
       ],
-      "content_html": "A summary of each Tunnelward release from 0.0.37 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
+      "content_html": "A summary of each Tunnelward release from 0.0.38 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.",
       "date_modified": "",
       "date_published": "",
       "id": "https://tunnelward.com/changelog/",
       "language": "en-GB",
       "tags": [],
-      "title": "Changelog: Tunnelward releases up to 0.0.37 | Tunnelward",
+      "title": "Changelog: Tunnelward releases up to 0.0.38 | Tunnelward",
       "url": "https://tunnelward.com/changelog/"
     },
     {
@@ -151,6 +151,171 @@
       "tags": [],
       "title": "Contributing to Tunnelward | Tunnelward",
       "url": "https://tunnelward.com/contributing/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "The Tunnelward manual, by task: concepts, a first tunnel, gateways, connectors, agent policy, audit, operations, troubleshooting, identity and regions.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Tunnelward manual: running it, task by task",
+      "url": "https://tunnelward.com/docs/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "Admit agents with OAuth bearer tokens, decide which tool calls each agent may make with a policy, and hold high-impact calls for a person to approve.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/agents-and-policy/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Agents, tool policy and approval in Tunnelward",
+      "url": "https://tunnelward.com/docs/agents-and-policy/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, receipts and sending it to a SIEM.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/audit/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "The Tunnelward audit log and its evidence",
+      "url": "https://tunnelward.com/docs/audit/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "How Tunnelward fits together: the gateway and its listeners, connectors that dial out, the connection, identity, routes, leases and MCP awareness.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/concepts/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Tunnelward concepts: gateway, connector and routes",
+      "url": "https://tunnelward.com/docs/concepts/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers and pin the tools they serve.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/connectors/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Tunnelward connectors and their identity",
+      "url": "https://tunnelward.com/docs/connectors/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "Check the download before running it, install the tunnelward binary, and serve a local service to an agent through a gateway and a connector.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/first-tunnel/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Install Tunnelward and run a first tunnel",
+      "url": "https://tunnelward.com/docs/first-tunnel/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "Configure and run a gateway: its listeners, TLS, the ingress and connector admission, checked before it starts; then several gateways and Kubernetes.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/gateway/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Running a Tunnelward gateway, alone or several",
+      "url": "https://tunnelward.com/docs/gateway/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "Configure the gateway to accept agents' OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and what to check when one of their tokens is refused.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/identity-providers/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Agent tokens from Keycloak, Entra ID and Okta",
+      "url": "https://tunnelward.com/docs/identity-providers/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "Day-two operations: the admin API and console, taking a host out of service, stopping and upgrading, what reloads without a restart, and leases.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/operations/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Operating Tunnelward: admin API and upgrades",
+      "url": "https://tunnelward.com/docs/operations/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "A reference architecture for gateways in more than one region: regions kept apart by default, one connector fleet across regions, or both at once.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/several-regions/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Running Tunnelward gateways in several regions",
+      "url": "https://tunnelward.com/docs/several-regions/"
+    },
+    {
+      "authors": [
+        {
+          "name": "Sebastien Rousseau"
+        }
+      ],
+      "content_html": "Every refusal carries a stable error id. What to check when a connector does not register, when requests fail and when a tool list is refused.",
+      "date_modified": "",
+      "date_published": "",
+      "id": "https://tunnelward.com/docs/troubleshooting/",
+      "language": "en-GB",
+      "tags": [],
+      "title": "Troubleshooting Tunnelward by its error ids",
+      "url": "https://tunnelward.com/docs/troubleshooting/"
     },
     {
       "authors": [

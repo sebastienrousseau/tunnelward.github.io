@@ -33,16 +33,18 @@ New to Tunnelward? Start with [getting started](/getting-started/) and
 
 ## User manual
 
-The manual is organised by task:
+The [manual](/docs/) is organised by task:
 
-1. [Concepts](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/01-concepts.md): gateway, connector, routes, identity.
-2. [Install and a first tunnel](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/02-first-tunnel.md).
-3. [Running a gateway](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/03-gateway.md).
-4. [Connectors and their identity](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/04-connectors.md).
-5. [Agents, tool policy and approval](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/05-agents-and-policy.md).
-6. [The audit log and evidence](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/06-audit.md).
-7. [Operations](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/07-operations.md): drain, dark mode, reloads, metrics, upgrades.
-8. [Troubleshooting](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/08-troubleshooting.md).
+1. [Concepts](/docs/concepts/): gateway, connector, routes, identity.
+2. [Install and a first tunnel](/docs/first-tunnel/).
+3. [Running a gateway](/docs/gateway/).
+4. [Connectors and their identity](/docs/connectors/).
+5. [Agents, tool policy and approval](/docs/agents-and-policy/).
+6. [The audit log and evidence](/docs/audit/).
+7. [Operations](/docs/operations/): drain, dark mode, reloads, metrics, upgrades.
+8. [Troubleshooting](/docs/troubleshooting/).
+9. [Agents' tokens from Keycloak, Entra ID and Okta](/docs/identity-providers/).
+10. [Several regions](/docs/several-regions/).
 
 Migration guides: [from Cranker](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/migration/from-cranker.md)
 and [from Cloudflare Tunnel](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/migration/from-cloudflare-tunnel.md).
@@ -195,7 +197,7 @@ catalogue.
 
 Each id is explained in the
 [error catalogue](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/errors.md),
-and the [troubleshooting chapter](https://github.com/sebastienrousseau/tunnelward/blob/main/docs/manual/08-troubleshooting.md)
+and the [troubleshooting chapter](/docs/troubleshooting/)
 lists the usual cause of the common ones.
 
 ## API reference

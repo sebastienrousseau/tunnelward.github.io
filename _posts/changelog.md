@@ -1,8 +1,8 @@
 ---
 name: "Tunnelward"
 short_name: "Tunnelward"
-title: "Changelog: Tunnelward releases up to 0.0.37 | Tunnelward"
-description: "A summary of each Tunnelward release from 0.0.37 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
+title: "Changelog: Tunnelward releases up to 0.0.38 | Tunnelward"
+description: "A summary of each Tunnelward release from 0.0.38 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases."
 author: "Sebastien Rousseau"
 date: "2026-12-08"
 language: "en-GB"
@@ -27,6 +27,19 @@ history, see:
 Every release moves the patch number by one. Until 0.1.0, any release
 may change any API, wire format or CLI output; the CHANGELOG says what
 changed.
+
+## 0.0.38
+
+- **MCP 2026-07-28 end to end.** The gateway holds the new
+  `Mcp-Method` and `Mcp-Name` headers to the request body before its
+  policy reads it, so a proxy and the policy never see two different
+  calls; the connector serves stateless clients and pins servers that
+  speak only the new revision.
+- **Answers the connector signs.** With an answer key, the connector
+  signs what the server answered to each tool call, beside the
+  gateway's receipt for what was sent; the three SDKs check it offline.
+- **The manual on this site.** The user manual is rendered here, under
+  [/docs/](/docs/), from each release.
 
 ## 0.0.37
 

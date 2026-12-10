@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://tunnelward.com/docs/gateway/sitemap.xml

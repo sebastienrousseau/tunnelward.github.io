@@ -1,0 +1,189 @@
+<!DOCTYPE html> <!-- `no-js` is removed by theme-init.js. Until then, and forever if
+     scripting is unavailable, the stylesheet uses it to keep every
+     JavaScript-dependent affordance in a usable state. --> <html lang="en-GB" class="no-js"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /> <title>Tunnelward connectors and their identity</title> <!-- Strict same-origin policy. 'wasm-unsafe-eval' is what lets
+         WebAssembly.instantiateStreaming run the playground bundle. It permits
+         WASM compilation only; it does not re-enable eval() for JavaScript,
+         which is why it exists as a separate keyword. Without it the engine
+         fails to load with a CompileError and the playground silently becomes
+         a static shell. There is no form endpoint: the site posts nothing. --> <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';base-uri 'none';object-src 'none';script-src 'self' 'unsafe-inline';style-src 'self';img-src 'self' data: https://cloudcdn.pro;font-src 'self';connect-src 'self';manifest-src 'self';form-action 'none'"
+    /> <meta name="author" content="Sebastien Rousseau"> <meta name="description" content="Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers and pin the tools they serve."> <!-- Absolute URLs: Open Graph consumers do not resolve relative paths. --> <meta property="og:image" content="https://cloudcdn.pro/tunnelward/v1/og/documentation.png" /> <meta property="og:image:width" content="1200" /> <meta property="og:image:height" content="630" /> <meta property="og:image:alt" content="Tunnelward connectors and their identity" /> <meta name="twitter:image" content="https://cloudcdn.pro/tunnelward/v1/og/documentation.png" />  <link rel="alternate" hreflang="en-GB" href="https://tunnelward.com/docs/connectors/" /> <link rel="alternate" hreflang="x-default" href="https://tunnelward.com/docs/connectors/" /> <link rel="alternate" type="application/rss+xml" title="Tunnelward RSS" href="/rss.xml" /> <link rel="alternate" type="application/atom+xml" title="Tunnelward Atom" href="/atom.xml" /> <link rel="alternate" type="application/feed+json" title="Tunnelward JSON Feed" href="/feed.json" /> <link rel="manifest" href="/manifest.json" /> <link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg" /> <link rel="icon" href="https://cloudcdn.pro/tunnelward/v1/favicon.ico" sizes="any" /> <link rel="apple-touch-icon" href="https://cloudcdn.pro/tunnelward/v1/icons/180x180.png" /> <meta name="color-scheme" content="light dark" /> <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" /> <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" /> <!-- Native cross-document View Transitions. Browsers without support
+         ignore the hint and perform an ordinary navigation. --> <meta name="view-transition" content="same-origin" /> <!-- Authored structured data; see README "Structured data". --> <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tunnelward.com/#website",
+            "url": "https://tunnelward.com/",
+            "name": "Tunnelward",
+            "description": "Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers and pin the tools they serve.",
+            "inLanguage": "en-GB"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://tunnelward.com/#organization",
+            "name": "Tunnelward",
+            "url": "https://tunnelward.com/",
+            "logo": "https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg",
+            "description": "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.",
+            "sameAs": [
+              "https://github.com/sebastienrousseau/tunnelward",
+              "https://crates.io/crates/tunnelward"
+            ]
+          },
+          
+          
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://tunnelward.com/docs/connectors/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tunnelward.com/" },
+              { "@type": "ListItem", "position": 2, "name": "4. Connectors and their identity", "item": "https://tunnelward.com/docs/connectors/" }
+            ]
+          },
+          
+          
+          {
+            "@type": "WebPage",
+            "@id": "https://tunnelward.com/docs/connectors/#webpage",
+            "url": "https://tunnelward.com/docs/connectors/",
+            "name": "Tunnelward connectors and their identity",
+            "description": "Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers and pin the tools they serve.",
+            "inLanguage": "en-GB",
+            "isPartOf": { "@id": "https://tunnelward.com/#website" },
+            "publisher": { "@id": "https://tunnelward.com/#organization" },
+            "datePublished": "2026-12-10"
+          }
+        ]
+      }
+    </script> <!-- One stylesheet, built from styles.css then brand.css in that order:
+         brand.css overrides the design system and is unlayered, so it has to
+         follow it. Concatenated because both were render-blocking and the page
+         waited for the slower of two requests; minified because the sources are
+         half comments, which are worth their bytes in the repository and
+         nothing at all on the critical path. --> <link rel="stylesheet" href="/site.css" /> <!-- Only the playground needs the app styles. Loading them on every page
+         would be a page-weight regression for the pages that never use them. --> <!-- Fetched early so it is already in cache when the parser reaches its
+         tag at the end of the body. Without this the browser paints the plain
+         transcripts, waits a round trip for the script, and then replaces them
+         with taller terminals -- a layout shift that only appears over a real
+         network, which is why it did not show up locally. --> <!-- The banner is the largest thing on the page and therefore what Largest
+         Contentful Paint measures. Left to be discovered when the parser reaches
+         the image element, it starts only after the stylesheets, and the whole
+         page waits on it. Preloading with the same srcset and sizes lets it begin with the
+         first bytes of the document and still pick the right candidate. --> <link rel="preload" as="image"
+          href="https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp"
+          imagesrcset="https://cloudcdn.pro/stocks/images/digital-nodes-640.webp 640w,
+                       https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp 1200w"
+          imagesizes="100vw"
+          fetchpriority="high" /> <script src="/theme-init.6e337882.js" integrity="sha384-6BiTg7An7lCF6/gXP3wEYKbA+kpEcBUzq3CQIrq0dq0RpUhM09+XTuViJCc23wHX" crossorigin="anonymous"></script> <link rel="stylesheet" href="/highlight.18a792ed.css" integrity="sha384-1LR7z6Wjfy2pHsjPHZ9xhMSXtkIu3+GLB5LdMBwPMJ1RI12Eq7GbqYvF8r5u+fXL" crossorigin="anonymous"> <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1"> <meta property="og:title" content="Tunnelward connectors and their identity">
+<meta property="og:description" content="Manual 4. Connectors and their identity Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tunnelward.com/docs/connectors/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tunnelward connectors and their identity">
+<meta name="twitter:description" content="Manual 4. Connectors and their identity Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers">
+<link rel="canonical" href="https://tunnelward.com/docs/connectors/"><link rel="stylesheet" href="/_csp/43c1a17b3aee048a.css" integrity="sha384-Bb1gtO3MG1MT5PGeYbbueG8v5BQt7qbsjdUiZ6bClotB6m6Q4ECA48/aMb5tBTdp" crossorigin="anonymous"><link rel="sbom" type="application/vnd.cyclonedx+json" href="/sbom.cdx.json">
+</head> <body> <a class="skip-link" href="#main">Skip to main content</a> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="/"> <span class="brand-mark" aria-hidden="true"></span> <span class="brand-text">Tunnelward</span> </a> <nav class="site-nav" aria-label="Primary"> <!-- Always present; CSS hides it above 48rem. --> <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      > <span class="visually-hidden">Menu</span> <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <line x1="3" y1="6" x2="21" y2="6" /> <line x1="3" y1="12" x2="21" y2="12" /> <line x1="3" y1="18" x2="21" y2="18" /> </svg> <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <line x1="5" y1="5" x2="19" y2="19" /> <line x1="19" y1="5" x2="5" y2="19" /> </svg> </button> <!-- Five categories and one action, not a list of pages: how it
+           works, what it does, the crates it ships as, how to use it, who is
+           behind it. Each carries the pages beneath it. --> <ul class="nav-menu" id="navMenu"> <li> <a class="nav-link" href="/architecture/" >How it works</a> </li> <li> <a class="nav-link" href="/features/" >Features</a> </li> <li> <a class="nav-link" href="/library/" >Crates</a> </li> <li> <a class="nav-link" href="/documentation/" >Docs</a> </li> <li> <a class="nav-link" href="/about/" >About</a> </li> <li> <a class="nav-link nav-cta" href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">GitHub</a> </li> </ul> <!-- Icon swapped by CSS on [data-theme]; no scripted relabelling. --> <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"> <span class="visually-hidden">Dark theme</span> <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <circle cx="12" cy="12" r="4" /> <line x1="12" y1="2" x2="12" y2="5" /> <line x1="12" y1="19" x2="12" y2="22" /> <line x1="2" y1="12" x2="5" y2="12" /> <line x1="19" y1="12" x2="22" y2="12" /> </svg> <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /> </svg> </button> </nav> </div> </header> <main id="main"> <!-- Every page opens with the same masthead, and a photograph behind it when
+     the page names one. Consistency is the point: a reference page and a
+     briefing page should look like parts of the same publication, and the
+     difference between them should be the content, not the furniture.
+
+     The scrim does the work. Photographs vary in brightness and colour; the
+     gradient does not, so the title has the same contrast whichever image sits
+     underneath, and it renders identically on the pages that have no image. --> <section class="page-banner" aria-labelledby="page-heading"> <img class="page-banner-image"
+       src="https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp"
+       srcset="https://cloudcdn.pro/stocks/images/digital-nodes-640.webp 640w,
+               https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp 1200w"
+       sizes="100vw"
+       width="1280" height="340"
+       alt="Glowing red and blue network nodes joined by thin lines on a dark background"
+       fetchpriority="high" decoding="async" /> <div class="page-banner-body"> <div class="container stack"> <p class="eyebrow">Manual</p> <h1 id="page-heading">4. Connectors and their identity</h1> <p class="lead">Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers and pin the tools they serve.</p> </div> </div> </section> <article class="section"> <div class="container doc-layout"> <div class="prose stack doc-main"> <!-- Generated by scripts/sync-manual.py from tunnelward v0.0.38; do not edit. --> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> config check connector.toml</span>
+<span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> connector<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>config</span> connector.toml</span>
+</span></code></pre> <p>The file's format is at the top of <a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/connector.rs"><code>crates/tw-cli/src/connector.rs</code></a>, and <code>[target]</code>'s in <a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/backend.rs"><code>backend.rs</code></a>:</p> <ul> <li><strong><code>[gateway]</code></strong>: the gateway's <code>address</code> (<code>host:port</code>, looked up again every minute), the <code>server_name</code> in its certificate, and <code>ca</code>, the roots it chains to.</li> <li><strong><code>[identity]</code></strong>: where the connector's SVID comes from (below).</li> <li><strong><code>[register]</code></strong>: the <code>routes</code> and <code>domains</code> it claims, its <code>capacity</code> (concurrent requests per connection), and optionally a passmcp <code>attestation</code> file.</li> <li><strong><code>[target]</code></strong>: <code>url = &quot;http://127.0.0.1:8080&quot;</code> or <code>unix:/path</code>, or <code>stdio = [&quot;command&quot;, &quot;arg&quot;]</code> to run a stdio MCP server, one process per MCP session (<code>max_sessions</code>, <code>idle_secs</code>, <code>env</code>). <code>[target.credential]</code> holds the key an HTTP target wants (below).</li> </ul> <h2 id="identity-four-ways-to-get-an-svid">Identity: four ways to get an SVID</h2> <p>Every key below is documented at the top of <a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/connector.rs"><code>connector.rs</code></a>. Whichever way, the SVID must be for the configured <code>spiffe_id</code>, proven by its certificate, and the gateway's <code>[tls] client_ca</code> must hold the roots that issued it.</p> <ol> <li> <p><strong>SPIRE.</strong> <code>[identity] workload_api = &quot;unix:///run/spire/sockets/agent.sock&quot;</code>: the connector reads its SVIDs from the Workload API and rotates as SPIRE sends new ones. At start it waits up to 10 s for its first SVID, since an agent refuses a workload until it has synced the workload's registration entry. The gateway's <code>[tls] client_ca</code> takes your trust domain's bundle (<code>spire-server bundle show</code>). Tested against SPIRE 1.16 in CI (<code>scripts/identity-e2e.sh spire</code>).</p> </li> <li> <p><strong>Vault or OpenBao.</strong> <code>[identity.vault]</code>: the connector makes its key and sends a signing request to the PKI engine's <code>sign/&lt;role&gt;</code>, so the key never leaves it, and renews two thirds into each certificate's life. The token comes from <code>token_file</code> (a Vault Agent sink, which keeps it renewed) or <code>VAULT_TOKEN</code>. The role must take the SPIFFE ID from the request, not from the signing request, and allow only your trust domain:</p> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">vault</span></span><span class="meta function-call arguments shell"> write pki/roles/connector <span class="punctuation separator continuation line shell">\
+</span>  allowed_uri_sans=<span class="string quoted single shell"><span class="punctuation definition string begin shell">&#39;</span>spiffe://example.org/*<span class="punctuation definition string end shell">&#39;</span></span> use_csr_sans=false <span class="punctuation separator continuation line shell">\
+</span>  use_csr_common_name=false require_cn=false allow_any_name=false <span class="punctuation separator continuation line shell">\
+</span>  key_type=ec key_bits=256 max_ttl=1h</span>
+</span></code></pre> <p>The gateway's <code>[tls] client_ca</code> takes the engine's CA (<code>vault read -field=certificate pki/cert/ca</code>). Tested against Vault 2.2 and OpenBao 2.7 in CI (<code>scripts/identity-e2e.sh vault</code>, <code>openbao</code>).</p> </li> <li> <p><strong>Files.</strong> <code>cert</code> and <code>key</code>, PEM, read again when they change (<code>reload_secs</code>). For certificates from your own CA or from cert-manager; the certificate must have exactly one URI SAN, the SPIFFE ID. With cert-manager, a <code>Certificate</code> whose Secret the connector's pod mounts:</p> <pre tabindex="0" class="highlight language-yaml"><code class="language-yaml" data-lang="yaml"><span class="source yaml"><span class="string unquoted plain out yaml"><span class="entity name tag yaml">apiVersion</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">cert-manager.io/v1</span>
+<span class="string unquoted plain out yaml"><span class="entity name tag yaml">kind</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Certificate</span>
+<span class="string unquoted plain out yaml"><span class="entity name tag yaml">metadata</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">name</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">payments-connector</span>
+<span class="string unquoted plain out yaml"><span class="entity name tag yaml">spec</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">secretName</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">payments-connector-svid</span>
+  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">duration</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">24h</span>
+  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">renewBefore</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">8h</span>
+  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">uris</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+    <span class="punctuation definition block sequence item yaml">-</span> <span class="string unquoted plain out yaml">spiffe://example.org/ns/prod/sa/payments</span>
+  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">privateKey</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">algorithm</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">ECDSA</span>
+    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">size</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="constant numeric integer yaml">256</span>
+    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">rotationPolicy</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">Always</span>
+  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">usages</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="meta flow-sequence yaml"><span class="punctuation definition sequence begin yaml">[</span><span class="string unquoted plain in yaml">digital signature</span><span class="punctuation separator sequence yaml">,</span> <span class="string unquoted plain in yaml">client auth</span><span class="punctuation definition sequence end yaml">]</span></span>
+  <span class="string unquoted plain out yaml"><span class="entity name tag yaml">issuerRef</span></span><span class="punctuation separator key-value mapping yaml">:</span>
+    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">name</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">spiffe-ca</span>
+    <span class="string unquoted plain out yaml"><span class="entity name tag yaml">kind</span></span><span class="punctuation separator key-value mapping yaml">:</span> <span class="string unquoted plain out yaml">ClusterIssuer</span>
+</span></code></pre> <p>with <code>cert = &quot;/svid/tls.crt&quot;</code> and <code>key = &quot;/svid/tls.key&quot;</code>. When cert-manager renews the Secret, the kubelet swaps the mounted files in one step, and the connector loads the new pair at its next look (a test reproduces that swap). The gateway's <code>[tls] client_ca</code> takes the issuer's CA (<code>ca.crt</code> in the Secret). Tested in CI against cert-manager 1.21 on k3s (<code>scripts/k8s-e2e.sh</code>): this Certificate, as written, issues the SVID of a connector pod that registers; when cert-manager issues a new one, the pod loads it without a restart.</p> </li> <li> <p><strong>The gateway's enrolment CA</strong>, for connectors with none of these. Once, on the gateway:</p> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> enrol ca<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>cert</span> enrol-ca.crt<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>key</span> enrol-ca.key</span>
+</span></code></pre> <p>and add <code>[enrolment]</code> to the gateway's file (<a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/enrol.rs"><code>enrol.rs</code></a>). Then for each connector:</p> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> enrol token<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>config</span> tunnelward.toml <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>spiffe-id</span> spiffe://example.org/ns/prod/sa/payments</span>
+</span></code></pre> <p>The token is single-use and expires (an hour by default). Give it to the connector as <code>[identity.enrol] token_file</code>, or in <code>TUNNELWARD_ENROL_TOKEN</code>. The connector makes its own key, enrols, and renews its SVID before it expires (one hour by default, set by <code>svid_ttl_secs</code>) by proving it holds the current one. <code>tunnelward enrol revoke --spiffe-id ...</code> stops renewals; the SVID lapses within one lifetime.</p> </li> </ol> <h2 id="route-owners">Route owners</h2> <p>Without owners, a route belongs to whichever identity claims it first, until its connections and the kept route are gone. Pin a route to identities in the gateway's file:</p> <pre tabindex="0" class="highlight language-toml"><code class="language-toml" data-lang="toml"><span class="text plain">[[connectors.owners]]
+route = &quot;mcp/payments&quot;
+identities = [&quot;spiffe://example.org/ns/prod/sa/payments&quot;]
+</span></code></pre> <h2 id="admitting-only-tested-servers">Admitting only tested servers</h2> <p>A route can require a passmcp attestation: a signed statement that passmcp tested the server this connector fronts, recent enough and with the checks you require. On the gateway, <code>[attestation]</code> (<a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/attest.rs"><code>attest.rs</code></a>) lists the signing keys you trust and each route's rule; the connector sends the statement named by <code>[register] attestation</code> at every registration. Check one offline:</p> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> attest verify<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>config</span> tunnelward.toml<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>route</span> mcp/payments passmcp.bundle.json</span>
+</span></code></pre> <p>A digest added to the <code>revoked</code> file drains the connections admitted with that statement.</p> <h2 id="pinning-the-server-s-tools">Pinning the server's tools</h2> <p><code>[register.describe]</code> (ADR 0017) makes the connector ask its MCP server for its name, version and tools at start, report them when it registers, and check every later <code>initialize</code> and <code>tools/list</code> answer against them. A new or changed tool, or another server, is replaced with a JSON-RPC error before an agent sees it. <code>on_change = &quot;block&quot;</code> (the default) keeps refusing until the connector restarts; <code>&quot;reregister&quot;</code> registers again with the new tool set, so the gateway decides afresh and the audit log records both.</p> <h2 id="checking-what-the-server-says-about-its-tools">Checking what the server says about its tools</h2> <p>With <code>[register.describe]</code>, the connector also reads every tool its server lists for text meant for the model rather than for a person (ADR 0019): hidden Unicode, instructions such as &quot;do not tell the user&quot;, prompt markup, names of key files, encoded text, links and odd names. A finding refuses the server (TW-C010) unless its kind is set otherwise:</p> <pre tabindex="0" class="highlight language-toml"><code class="language-toml" data-lang="toml"><span class="text plain">[register.describe.checks]   # refuse, report or allow; these are the defaults
+hidden_unicode = &quot;refuse&quot;
+instructions = &quot;refuse&quot;
+encoded = &quot;refuse&quot;
+urls = &quot;report&quot;
+names = &quot;refuse&quot;
+unreadable = &quot;refuse&quot;
+</span></code></pre> <p>Check a server before serving it, from a saved <code>tools/list</code> answer:</p> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> tools check tools.json</span>
+</span></code></pre> <p>On protocol <code>tw/2</code> the connector also sends its tools' names, and the gateway refuses a tool that another route serves with another definition under a name that reads the same (<code>Send-Email</code> beside <code>send_email</code>), unless its <code>[connectors] unique_tool_names</code> is <code>false</code>. What the checks catch and miss: <a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/docs/tool-checks.md">tool-checks.md</a>.</p> <h2 id="checking-what-tools-answer">Checking what tools answer</h2> <p>A tool's answer reaches the model too, and it carries whatever the tool read: a web page, an email, an issue. With <code>[register.describe]</code>, the connector reads every <code>tools/call</code> result before it goes back (ADR 0020). A result with hidden Unicode or text addressed to the model is withheld: the agent gets error TW-C011, naming the kind and where, never the text, and the connector prints the finding as a warning. The gateway writes each finding, the tool, kind and where but not the text, to the audit log (chapter 6); on a gateway-blind route it learns none.</p> <pre tabindex="0" class="highlight language-toml"><code class="language-toml" data-lang="toml"><span class="text plain">[register.describe.results]  # these are the defaults; kinds left out are &quot;allow&quot;
+enabled = true
+max_bytes = 1048576          # a larger answer is &quot;unreadable&quot;: passed on unread
+hidden_unicode = &quot;refuse&quot;
+instructions = &quot;refuse&quot;
+encoded = &quot;report&quot;
+unreadable = &quot;report&quot;
+</span></code></pre> <p>A tool that reads security advisories or other text quoting attacks will have results withheld; set <code>instructions = &quot;report&quot;</code> for that connector. See what a connector would withhold, from saved answers:</p> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> tools check-results answers.json</span>
+</span></code></pre> <h2 id="a-key-the-agents-never-hold">A key the agents never hold</h2> <p>A server that wants an API key should get it from the connector, not from every agent's configuration (ADR 0022). <code>[target.credential]</code> names the header and where its value comes from: a file, or a KV version 2 secret in Vault or OpenBao, read again every <code>refresh_secs</code> (60) so it rotates without a restart; the format is at the top of <a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/credential.rs"><code>credential.rs</code></a>.</p> <pre tabindex="0" class="highlight language-toml"><code class="language-toml" data-lang="toml"><span class="text plain">[target.credential]
+prefix = &quot;Bearer &quot;                # header = &quot;authorization&quot; by default
+[target.credential.vault]
+addr = &quot;https://vault.example:8200&quot;
+path = &quot;payments/api&quot;             # mount = &quot;secret&quot; by default
+field = &quot;token&quot;
+token_file = &quot;vault.token&quot;
+</span></code></pre> <p>The connector sets the header on every request to the target, its own <code>initialize</code> and <code>tools/list</code> included, in place of any copy the agent sent, and does not start without a value. The key never crosses the tunnel, and is never logged or put in an answer. Pair it with <code>filter_lists</code> in the policy (chapter 5), so agents see only the tools they may call. HTTP targets only: give a stdio server its key in <code>env</code>.</p> <h2 id="gateway-blind-routes">Gateway-blind routes</h2> <p>For the most sensitive tools, <code>[blind]</code> lets agents seal a call's arguments to the connector's key so the gateway relays it without reading it (ADR 0016, experimental; <code>tunnelward blind keygen</code>). Policy on who may call which tool still applies; policy on the arguments cannot.</p> </div> <aside class="doc-toc" aria-labelledby="toc-title"> <p class="toc-title" id="toc-title">On this page</p> <nav aria-label="On this page"><ol class="toc-list"><li><a href="#identity-four-ways-to-get-an-svid">Identity: four ways to get an SVID</a></li><li><a href="#route-owners">Route owners</a></li><li><a href="#admitting-only-tested-servers">Admitting only tested servers</a></li><li><a href="#pinning-the-server-s-tools">Pinning the server's tools</a></li><li><a href="#checking-what-the-server-says-about-its-tools">Checking what the server says about its tools</a></li><li><a href="#checking-what-tools-answer">Checking what tools answer</a></li><li><a href="#a-key-the-agents-never-hold">A key the agents never hold</a></li><li><a href="#gateway-blind-routes">Gateway-blind routes</a></li></ol></nav> </aside> </div> </article> </main> <footer class="site-footer"> <div class="container"> <div class="footer-cols"> <div> <h2>Product</h2> <ul> <li><a href="/architecture/">How it works</a></li> <li><a href="/features/">Features</a></li> <li><a href="/library/">Crates</a></li> <li><a href="/documentation/">Documentation</a></li> <li><a href="/comparisons/">Comparisons</a></li> <li><a href="/roadmap/">Roadmap</a></li> <li><a href="/changelog/">Changelog</a></li> </ul> </div> <div> <h2>Source</h2> <ul> <li><a href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">Tunnelward on GitHub</a></li> <li><a href="https://github.com/sebastienrousseau/tunnelward/releases" rel="noopener noreferrer">Releases</a></li> <li><a href="/getting-started/">Getting started</a></li> <li><a href="/examples/">Examples</a></li> <li><a href="/benchmarks/">Benchmarks</a></li> </ul> </div> <div> <h2>About</h2> <ul> <li><a href="/about/">About Tunnelward</a></li> <li><a href="/security/">Security &amp; supply chain</a></li> <li><a href="/compliance/">Audit &amp; compliance</a></li> <li><a href="/contributing/">Contributing</a></li> <li><a href="/contact/">Contact</a></li> <li><a href="/faqs/">FAQ</a></li> </ul> </div> <div> <h2>Feeds</h2> <ul> <li><a href="/rss.xml">RSS</a></li> <li><a href="/atom.xml">Atom</a></li> <li><a href="/feed.json">JSON Feed</a></li> <li><a href="/sitemap.xml">Sitemap</a></li> <li><a href="/accessibility/">Accessibility</a></li> </ul> </div> </div> <div class="footer-assurance"> <p><strong>No inbound port.</strong> Services dial out to a gateway and prove what they are; agents reach them through it.</p> <p><strong>Post-quantum on every TLS hop.</strong> TLS 1.3 only, with <code>X25519MLKEM768</code> offered first, and mutual TLS between connector and gateway.</p> <p><strong>Two licences, split by what you embed.</strong> MIT or Apache-2.0 for the connector and SDK crates; GPL-3.0-only for the gateway and the <code>tunnelward</code> binary.</p> </div> <div class="footer-legal"> <span>&copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. This website is released under Apache-2.0 or MIT.</span> <span>Tunnelward is an independent open-source project, not yet ready for production. <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/made-with-ssg/">Made with SSG</a>.</span> </div> </div> </footer> <script src="/main.567b5e32.js" defer integrity="sha384-3CYCm6lvqmBqwpDWdjUrGl86C9MlJqnRTPWjTwgUWHamxtkdcjDgyOiUH4lkAJbt" crossorigin="anonymous"></script> 
+<!-- SSG Search Widget -->
+<div id="ssg-search-widget">
+
+<!-- Search trigger button -->
+<button id="ssg-search-btn" type="button" aria-label="Search">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<span>Search</span>
+<kbd>K</kbd>
+</button>
+<!-- Search modal -->
+<div id="ssg-search-overlay" role="dialog" aria-label="Search">
+<div id="ssg-search-box">
+<div id="ssg-search-header">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input id="ssg-search-input" type="search" placeholder="Search documentation..." autocomplete="off" aria-label="Search"/>
+</div>
+<div id="ssg-search-results" aria-live="polite"></div>
+<div id="ssg-sr-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="ssg-search-footer"><span><kbd>Esc</kbd> close</span><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span><span><kbd>Enter</kbd> open</span></div>
+</div>
+</div>
+<script src="/_csp/61bc2fae7f71ccad.js" integrity="sha384-0oRzEmXgr9FJ6ttOmzhFx2dsSPgkO2fWLDzcLRT0sq5M9fYUce/wBPOMY7XmqkLT" crossorigin="anonymous"></script>
+</div>
+</body> </html> 
