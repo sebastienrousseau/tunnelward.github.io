@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "Admit agents with OAuth bearer tokens, decide which tool calls each agent may make with a policy, and hold high-impact c",
+  "display": "standalone",
+  "icons": [],
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": null
+}

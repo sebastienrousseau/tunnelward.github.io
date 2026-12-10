@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "Configure and run a gateway: its listeners, TLS, the ingress and connector admission, checked before it starts; then sev",
+  "display": "standalone",
+  "icons": [],
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": null
+}

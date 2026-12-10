@@ -96,6 +96,105 @@
     <author><name>Sebastien Rousseau</name></author>
   </entry>
   <entry>
+    <title>Tunnelward manual: running it, task by task</title>
+    <link href="https://tunnelward.com/docs/"/>
+    <id>https://tunnelward.com/docs/</id>
+    <updated></updated>
+    <published></published>
+    <summary>The Tunnelward manual, by task: concepts, a first tunnel, gateways, connectors, agent policy, audit, operations, troubleshooting, identity and regions.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Agents, tool policy and approval in Tunnelward</title>
+    <link href="https://tunnelward.com/docs/agents-and-policy/"/>
+    <id>https://tunnelward.com/docs/agents-and-policy/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Admit agents with OAuth bearer tokens, decide which tool calls each agent may make with a policy, and hold high-impact calls for a person to approve.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>The Tunnelward audit log and its evidence</title>
+    <link href="https://tunnelward.com/docs/audit/"/>
+    <id>https://tunnelward.com/docs/audit/</id>
+    <updated></updated>
+    <published></published>
+    <summary>A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, receipts and sending it to a SIEM.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Tunnelward concepts: gateway, connector and routes</title>
+    <link href="https://tunnelward.com/docs/concepts/"/>
+    <id>https://tunnelward.com/docs/concepts/</id>
+    <updated></updated>
+    <published></published>
+    <summary>How Tunnelward fits together: the gateway and its listeners, connectors that dial out, the connection, identity, routes, leases and MCP awareness.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Tunnelward connectors and their identity</title>
+    <link href="https://tunnelward.com/docs/connectors/"/>
+    <id>https://tunnelward.com/docs/connectors/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers and pin the tools they serve.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Install Tunnelward and run a first tunnel</title>
+    <link href="https://tunnelward.com/docs/first-tunnel/"/>
+    <id>https://tunnelward.com/docs/first-tunnel/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Check the download before running it, install the tunnelward binary, and serve a local service to an agent through a gateway and a connector.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Running a Tunnelward gateway, alone or several</title>
+    <link href="https://tunnelward.com/docs/gateway/"/>
+    <id>https://tunnelward.com/docs/gateway/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Configure and run a gateway: its listeners, TLS, the ingress and connector admission, checked before it starts; then several gateways and Kubernetes.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Agent tokens from Keycloak, Entra ID and Okta</title>
+    <link href="https://tunnelward.com/docs/identity-providers/"/>
+    <id>https://tunnelward.com/docs/identity-providers/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Configure the gateway to accept agents&apos; OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and what to check when one of their tokens is refused.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Operating Tunnelward: admin API and upgrades</title>
+    <link href="https://tunnelward.com/docs/operations/"/>
+    <id>https://tunnelward.com/docs/operations/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Day-two operations: the admin API and console, taking a host out of service, stopping and upgrading, what reloads without a restart, and leases.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Running Tunnelward gateways in several regions</title>
+    <link href="https://tunnelward.com/docs/several-regions/"/>
+    <id>https://tunnelward.com/docs/several-regions/</id>
+    <updated></updated>
+    <published></published>
+    <summary>A reference architecture for gateways in more than one region: regions kept apart by default, one connector fleet across regions, or both at once.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
+    <title>Troubleshooting Tunnelward by its error ids</title>
+    <link href="https://tunnelward.com/docs/troubleshooting/"/>
+    <id>https://tunnelward.com/docs/troubleshooting/</id>
+    <updated></updated>
+    <published></published>
+    <summary>Every refusal carries a stable error id. What to check when a connector does not register, when requests fail and when a tool list is refused.</summary>
+    <author><name>Sebastien Rousseau</name></author>
+  </entry>
+  <entry>
     <title>Documentation: CLI, configuration, admin API | Tunnelward</title>
     <link href="https://tunnelward.com/documentation/"/>
     <id>https://tunnelward.com/documentation/</id>

@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "Check the download before running it, install the tunnelward binary, and serve a local service to an agent through a gat",
+  "display": "standalone",
+  "icons": [],
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": null
+}

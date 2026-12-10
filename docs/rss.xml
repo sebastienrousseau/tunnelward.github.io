@@ -25,6 +25,24 @@
       <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
     </item>
     <item>
+      <title>Agent tokens from Keycloak, Entra ID and Okta</title>
+      <link>https://tunnelward.com/docs/identity-providers/</link>
+      <description>Configure the gateway to accept agents&apos; OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and what to check when one of their tokens is refused.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/identity-providers/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Agents, tool policy and approval in Tunnelward</title>
+      <link>https://tunnelward.com/docs/agents-and-policy/</link>
+      <description>Admit agents with OAuth bearer tokens, decide which tool calls each agent may make with a policy, and hold high-impact calls for a person to approve.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/agents-and-policy/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
       <title>Changelog: Tunnelward releases up to 0.0.37 | Tunnelward</title>
       <link>https://tunnelward.com/changelog/</link>
       <description>A summary of each Tunnelward release from 0.0.37 down to 0.0.1, with links to the full CHANGELOG and GitHub Releases.</description>
@@ -133,6 +151,15 @@
       <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
     </item>
     <item>
+      <title>Install Tunnelward and run a first tunnel</title>
+      <link>https://tunnelward.com/docs/first-tunnel/</link>
+      <description>Check the download before running it, install the tunnelward binary, and serve a local service to an agent through a gateway and a connector.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/first-tunnel/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
       <title>Latency and memory benchmarks | Tunnelward</title>
       <link>https://tunnelward.com/benchmarks/</link>
       <description>Measured gateway latency, memory per connection and call-receipt cost, with the machine, method and what is not measured yet.</description>
@@ -146,6 +173,15 @@
       <link>https://tunnelward.com/made-with-ssg/</link>
       <description>The Tunnelward website is a static site built with ssg 0.0.77, the Rust static site generator, and served by Cloudflare Workers.</description>
       <guid isPermaLink="true">https://tunnelward.com/made-with-ssg/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Operating Tunnelward: admin API and upgrades</title>
+      <link>https://tunnelward.com/docs/operations/</link>
+      <description>Day-two operations: the admin API and console, taking a host out of service, stopping and upgrading, what reloads without a restart, and leases.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/operations/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
       <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
@@ -178,6 +214,24 @@
       <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
     </item>
     <item>
+      <title>Running Tunnelward gateways in several regions</title>
+      <link>https://tunnelward.com/docs/several-regions/</link>
+      <description>A reference architecture for gateways in more than one region: regions kept apart by default, one connector fleet across regions, or both at once.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/several-regions/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Running a Tunnelward gateway, alone or several</title>
+      <link>https://tunnelward.com/docs/gateway/</link>
+      <description>Configure and run a gateway: its listeners, TLS, the ingress and connector admission, checked before it starts; then several gateways and Kubernetes.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/gateway/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
       <title>Security: threat model and supply chain | Tunnelward</title>
       <link>https://tunnelward.com/security/</link>
       <description>Tunnelward&apos;s security measures, each with what enforces it: TLS 1.3 only, hybrid post-quantum key exchange, no unsafe code, fuzzing and signed releases.</description>
@@ -191,6 +245,51 @@
       <link>https://tunnelward.com/terms/</link>
       <description>Tunnelward is open source under GPL-3.0-only for the gateway and binaries, and MIT OR Apache-2.0 for the SDK crates.</description>
       <guid isPermaLink="true">https://tunnelward.com/terms/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>The Tunnelward audit log and its evidence</title>
+      <link>https://tunnelward.com/docs/audit/</link>
+      <description>A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, receipts and sending it to a SIEM.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/audit/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Troubleshooting Tunnelward by its error ids</title>
+      <link>https://tunnelward.com/docs/troubleshooting/</link>
+      <description>Every refusal carries a stable error id. What to check when a connector does not register, when requests fail and when a tool list is refused.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/troubleshooting/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Tunnelward concepts: gateway, connector and routes</title>
+      <link>https://tunnelward.com/docs/concepts/</link>
+      <description>How Tunnelward fits together: the gateway and its listeners, connectors that dial out, the connection, identity, routes, leases and MCP awareness.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/concepts/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Tunnelward connectors and their identity</title>
+      <link>https://tunnelward.com/docs/connectors/</link>
+      <description>Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers and pin the tools they serve.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/connectors/</guid>
+      <pubDate></pubDate>
+      <author>Sebastien Rousseau</author>
+      <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Tunnelward manual: running it, task by task</title>
+      <link>https://tunnelward.com/docs/</link>
+      <description>The Tunnelward manual, by task: concepts, a first tunnel, gateways, connectors, agent policy, audit, operations, troubleshooting, identity and regions.</description>
+      <guid isPermaLink="true">https://tunnelward.com/docs/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
       <enclosure url="https://tunnelward.com/digital-nodes" type="image/jpeg" length="0"/>

@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "Every refusal carries a stable error id. What to check when a connector does not register, when requests fail and when a",
+  "display": "standalone",
+  "icons": [],
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": null
+}

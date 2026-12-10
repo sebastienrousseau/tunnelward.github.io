@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "A reference architecture for gateways in more than one region: regions kept apart by default, one connector fleet across",
+  "display": "standalone",
+  "icons": [],
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": null
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html> <!-- `no-js` is removed by theme-init.js. Until then, and forever if
+     scripting is unavailable, the stylesheet uses it to keep every
+     JavaScript-dependent affordance in a usable state. --> <html lang="en-GB" class="no-js"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /> <title>Agent tokens from Keycloak, Entra ID and Okta</title> <!-- Strict same-origin policy. 'wasm-unsafe-eval' is what lets
+         WebAssembly.instantiateStreaming run the playground bundle. It permits
+         WASM compilation only; it does not re-enable eval() for JavaScript,
+         which is why it exists as a separate keyword. Without it the engine
+         fails to load with a CompileError and the playground silently becomes
+         a static shell. There is no form endpoint: the site posts nothing. --> <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';base-uri 'none';object-src 'none';script-src 'self' 'unsafe-inline';style-src 'self';img-src 'self' data: https://cloudcdn.pro;font-src 'self';connect-src 'self';manifest-src 'self';form-action 'none'"
+    /> <meta name="author" content="Sebastien Rousseau"> <meta name="description" content="Configure the gateway to accept agents' OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and what to check when one of their tokens is refused."> <!-- Absolute URLs: Open Graph consumers do not resolve relative paths. --> <meta property="og:image" content="https://cloudcdn.pro/tunnelward/v1/og/documentation.png" /> <meta property="og:image:width" content="1200" /> <meta property="og:image:height" content="630" /> <meta property="og:image:alt" content="Agent tokens from Keycloak, Entra ID and Okta" /> <meta name="twitter:image" content="https://cloudcdn.pro/tunnelward/v1/og/documentation.png" />  <link rel="alternate" hreflang="en-GB" href="https://tunnelward.com/docs/identity-providers/" /> <link rel="alternate" hreflang="x-default" href="https://tunnelward.com/docs/identity-providers/" /> <link rel="alternate" type="application/rss+xml" title="Tunnelward RSS" href="/rss.xml" /> <link rel="alternate" type="application/atom+xml" title="Tunnelward Atom" href="/atom.xml" /> <link rel="alternate" type="application/feed+json" title="Tunnelward JSON Feed" href="/feed.json" /> <link rel="manifest" href="/manifest.json" /> <link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg" /> <link rel="icon" href="https://cloudcdn.pro/tunnelward/v1/favicon.ico" sizes="any" /> <link rel="apple-touch-icon" href="https://cloudcdn.pro/tunnelward/v1/icons/180x180.png" /> <meta name="color-scheme" content="light dark" /> <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" /> <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" /> <!-- Native cross-document View Transitions. Browsers without support
+         ignore the hint and perform an ordinary navigation. --> <meta name="view-transition" content="same-origin" /> <!-- Authored structured data; see README "Structured data". --> <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tunnelward.com/#website",
+            "url": "https://tunnelward.com/",
+            "name": "Tunnelward",
+            "description": "Configure the gateway to accept agents' OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and what to check when one of their tokens is refused.",
+            "inLanguage": "en-GB"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://tunnelward.com/#organization",
+            "name": "Tunnelward",
+            "url": "https://tunnelward.com/",
+            "logo": "https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg",
+            "description": "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.",
+            "sameAs": [
+              "https://github.com/sebastienrousseau/tunnelward",
+              "https://crates.io/crates/tunnelward"
+            ]
+          },
+          
+          
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://tunnelward.com/docs/identity-providers/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tunnelward.com/" },
+              { "@type": "ListItem", "position": 2, "name": "9. Agents' tokens from Keycloak, Entra ID and Okta", "item": "https://tunnelward.com/docs/identity-providers/" }
+            ]
+          },
+          
+          
+          {
+            "@type": "WebPage",
+            "@id": "https://tunnelward.com/docs/identity-providers/#webpage",
+            "url": "https://tunnelward.com/docs/identity-providers/",
+            "name": "Agent tokens from Keycloak, Entra ID and Okta",
+            "description": "Configure the gateway to accept agents' OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and what to check when one of their tokens is refused.",
+            "inLanguage": "en-GB",
+            "isPartOf": { "@id": "https://tunnelward.com/#website" },
+            "publisher": { "@id": "https://tunnelward.com/#organization" },
+            "datePublished": "2026-12-10"
+          }
+        ]
+      }
+    </script> <!-- One stylesheet, built from styles.css then brand.css in that order:
+         brand.css overrides the design system and is unlayered, so it has to
+         follow it. Concatenated because both were render-blocking and the page
+         waited for the slower of two requests; minified because the sources are
+         half comments, which are worth their bytes in the repository and
+         nothing at all on the critical path. --> <link rel="stylesheet" href="/site.css" /> <!-- Only the playground needs the app styles. Loading them on every page
+         would be a page-weight regression for the pages that never use them. --> <!-- Fetched early so it is already in cache when the parser reaches its
+         tag at the end of the body. Without this the browser paints the plain
+         transcripts, waits a round trip for the script, and then replaces them
+         with taller terminals -- a layout shift that only appears over a real
+         network, which is why it did not show up locally. --> <!-- The banner is the largest thing on the page and therefore what Largest
+         Contentful Paint measures. Left to be discovered when the parser reaches
+         the image element, it starts only after the stylesheets, and the whole
+         page waits on it. Preloading with the same srcset and sizes lets it begin with the
+         first bytes of the document and still pick the right candidate. --> <link rel="preload" as="image"
+          href="https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp"
+          imagesrcset="https://cloudcdn.pro/stocks/images/digital-nodes-640.webp 640w,
+                       https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp 1200w"
+          imagesizes="100vw"
+          fetchpriority="high" /> <script src="/theme-init.6e337882.js" integrity="sha384-6BiTg7An7lCF6/gXP3wEYKbA+kpEcBUzq3CQIrq0dq0RpUhM09+XTuViJCc23wHX" crossorigin="anonymous"></script> <link rel="stylesheet" href="/highlight.18a792ed.css" integrity="sha384-1LR7z6Wjfy2pHsjPHZ9xhMSXtkIu3+GLB5LdMBwPMJ1RI12Eq7GbqYvF8r5u+fXL" crossorigin="anonymous"> <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1"> <meta property="og:title" content="Agent tokens from Keycloak, Entra ID and Okta">
+<meta property="og:description" content="Manual 9. Agents' tokens from Keycloak, Entra ID and Okta Configure the gateway to accept agents' OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tunnelward.com/docs/identity-providers/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent tokens from Keycloak, Entra ID and Okta">
+<meta name="twitter:description" content="Manual 9. Agents' tokens from Keycloak, Entra ID and Okta Configure the gateway to accept agents' OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and">
+<link rel="canonical" href="https://tunnelward.com/docs/identity-providers/"><link rel="stylesheet" href="/_csp/43c1a17b3aee048a.css" integrity="sha384-Bb1gtO3MG1MT5PGeYbbueG8v5BQt7qbsjdUiZ6bClotB6m6Q4ECA48/aMb5tBTdp" crossorigin="anonymous"><link rel="sbom" type="application/vnd.cyclonedx+json" href="/sbom.cdx.json">
+</head> <body> <a class="skip-link" href="#main">Skip to main content</a> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="/"> <span class="brand-mark" aria-hidden="true"></span> <span class="brand-text">Tunnelward</span> </a> <nav class="site-nav" aria-label="Primary"> <!-- Always present; CSS hides it above 48rem. --> <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      > <span class="visually-hidden">Menu</span> <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <line x1="3" y1="6" x2="21" y2="6" /> <line x1="3" y1="12" x2="21" y2="12" /> <line x1="3" y1="18" x2="21" y2="18" /> </svg> <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <line x1="5" y1="5" x2="19" y2="19" /> <line x1="19" y1="5" x2="5" y2="19" /> </svg> </button> <!-- Five categories and one action, not a list of pages: how it
+           works, what it does, the crates it ships as, how to use it, who is
+           behind it. Each carries the pages beneath it. --> <ul class="nav-menu" id="navMenu"> <li> <a class="nav-link" href="/architecture/" >How it works</a> </li> <li> <a class="nav-link" href="/features/" >Features</a> </li> <li> <a class="nav-link" href="/library/" >Crates</a> </li> <li> <a class="nav-link" href="/documentation/" >Docs</a> </li> <li> <a class="nav-link" href="/about/" >About</a> </li> <li> <a class="nav-link nav-cta" href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">GitHub</a> </li> </ul> <!-- Icon swapped by CSS on [data-theme]; no scripted relabelling. --> <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"> <span class="visually-hidden">Dark theme</span> <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <circle cx="12" cy="12" r="4" /> <line x1="12" y1="2" x2="12" y2="5" /> <line x1="12" y1="19" x2="12" y2="22" /> <line x1="2" y1="12" x2="5" y2="12" /> <line x1="19" y1="12" x2="22" y2="12" /> </svg> <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /> </svg> </button> </nav> </div> </header> <main id="main"> <!-- Every page opens with the same masthead, and a photograph behind it when
+     the page names one. Consistency is the point: a reference page and a
+     briefing page should look like parts of the same publication, and the
+     difference between them should be the content, not the furniture.
+
+     The scrim does the work. Photographs vary in brightness and colour; the
+     gradient does not, so the title has the same contrast whichever image sits
+     underneath, and it renders identically on the pages that have no image. --> <section class="page-banner" aria-labelledby="page-heading"> <img class="page-banner-image"
+       src="https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp"
+       srcset="https://cloudcdn.pro/stocks/images/digital-nodes-640.webp 640w,
+               https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp 1200w"
+       sizes="100vw"
+       width="1280" height="340"
+       alt="Glowing red and blue network nodes joined by thin lines on a dark background"
+       fetchpriority="high" decoding="async" /> <div class="page-banner-body"> <div class="container stack"> <p class="eyebrow">Manual</p> <h1 id="page-heading">9. Agents' tokens from Keycloak, Entra ID and Okta</h1> <p class="lead">Configure the gateway to accept agents' OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and what to check when one of their tokens is refused.</p> </div> </div> </section> <article class="section"> <div class="container doc-layout"> <div class="prose stack doc-main"> <!-- Generated by scripts/sync-manual.py from tunnelward v0.0.38; do not edit. --> <p>The gateway accepts an agent's request when its bearer token is signed by a listed issuer, is in date, names the gateway's <code>resource</code> as its audience and grants the required <code>scopes</code> (chapter 5; every key is at the top of <a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/agents.rs"><code>agents.rs</code></a>). Each provider below needs the same three things from its side: the issuer string exactly as its tokens carry it, its key set URL, and an access token whose <code>aud</code> is the gateway's <code>resource</code>.</p> <p>How the gateway reads the claims each provider uses:</p> <div class="table-responsive"><div class="table-wrap ssg-table-scroll" role="region" aria-label="Table 1, scrollable horizontally" tabindex="0"><table class="table"> <thead> <tr> <th class="text-left" scope="col"></th> <th class="text-left" scope="col">Keycloak</th> <th class="text-left" scope="col">Entra ID</th> <th class="text-left" scope="col">Okta</th> </tr> </thead> <tbody> <tr> <td class="text-left">Scopes</td> <td class="text-left"><code>scope</code></td> <td class="text-left"><code>scp</code>, space-separated</td> <td class="text-left"><code>scp</code>, an array</td> </tr> <tr> <td class="text-left">Agent (client)</td> <td class="text-left"><code>azp</code></td> <td class="text-left"><code>appid</code> (v1 tokens)</td> <td class="text-left"><code>cid</code></td> </tr> <tr> <td class="text-left">A client acting for itself</td> <td class="text-left"><code>preferred_username</code> <code>service-account-&lt;client&gt;</code></td> <td class="text-left"><code>idtyp</code> <code>app</code> (an optional claim to add)</td> <td class="text-left"><code>sub</code> is the client id</td> </tr> <tr> <td class="text-left">Signature</td> <td class="text-left">RS256</td> <td class="text-left">RS256</td> <td class="text-left">RS256</td> </tr> </tbody> </table></div></div> <p><code>scope</code> is read first when a token has it; <code>scp</code> only when it does not. The client claim is what tool policy matches as <code>agent</code>. The next row is how the gateway tells a client-credentials token from a user's, for <code>user_tools</code> (chapter 5); Keycloak's is checked live, the others by unit tests. For a provider that marks clients another way, name its claim on the issuer: <code>client_claim = { name = &quot;token_use&quot;, value = &quot;client&quot; }</code> under <code>[[agents.issuers]]</code>, for a claim that is that value or an array holding it. Without one, its clients read as users.</p> <p><strong>Tested:</strong></p> <ul> <li><strong>Keycloak, live:</strong> the walkthrough below against Keycloak 26.8.2 (<code>scripts/identity-e2e.sh keycloak</code>). A realm is set up exactly as described, and its client-credentials tokens go through <code>[agents]</code> as a gateway loads it. The token with <code>mcp</code> is accepted and names its client; one without is refused; a gateway with another <code>resource</code> refuses the first.</li> <li><strong>Entra ID's key set, live:</strong> a gateway loads the keys published at <code>https://login.microsoftonline.com/&lt;tenant&gt;/discovery/keys</code> (RSA, no <code>alg</code>).</li> <li><strong>Entra ID and Okta tokens:</strong> by unit tests, with claims shaped as each provider documents them (<code>auth::jwt</code>). To check your own tenant or org end to end, <code>scripts/oidc-live.sh entra</code> or <code>okta</code> takes a client-credentials token from it and runs the same test as for Keycloak; the variables it needs are at its top.</li> </ul> <h2 id="keycloak">Keycloak</h2> <p>In the realm that issues agents' tokens:</p> <ol> <li>Create a client scope <code>mcp</code> and, in it, an <strong>Audience</strong> mapper with <strong>Included Custom Audience</strong> set to the gateway's <code>resource</code>, added to the access token. Without it, Keycloak's access tokens name <code>account</code> as their audience and the gateway refuses them.</li> <li>Give each agent's client the <code>mcp</code> scope (default or optional; an optional scope must be requested).</li> </ol> <pre tabindex="0" class="highlight language-toml"><code class="language-toml" data-lang="toml"><span class="text plain">[agents]
+resource = &quot;https://mcp.example.org&quot;
+scopes = [&quot;mcp&quot;]
+
+[[agents.issuers]]
+issuer = &quot;https://keycloak.example.org/realms/agents&quot;
+jwks_uri = &quot;https://keycloak.example.org/realms/agents/protocol/openid-connect/certs&quot;
+</span></code></pre> <h2 id="entra-id">Entra ID</h2> <p>The gateway requires <code>aud</code> to equal its <code>resource</code>, a URL. Entra ID's v2.0 access tokens name the API's application (client) ID, a GUID, as their audience; its v1.0 tokens name the Application ID URI the client asked for. So the API registration issues v1.0 tokens, and its Application ID URI is the gateway's <code>resource</code>:</p> <ol> <li>Register an application for the gateway. Under <strong>Expose an API</strong>, set the Application ID URI to the gateway's <code>resource</code> (an <code>https://</code> URI on a domain verified in the tenant) and add a scope, <code>mcp</code>.</li> <li>In its manifest, leave <code>requestedAccessTokenVersion</code> (formerly <code>accessTokenAcceptedVersion</code>) at <code>null</code> or <code>1</code>.</li> <li>Give each agent's application permission to that scope, and have it ask for <code>&lt;resource&gt;/mcp</code>.</li> </ol> <pre tabindex="0" class="highlight language-toml"><code class="language-toml" data-lang="toml"><span class="text plain">[agents]
+resource = &quot;https://mcp.example.org&quot;
+scopes = [&quot;mcp&quot;]
+
+[[agents.issuers]]
+issuer = &quot;https://sts.windows.net/&lt;tenant-id&gt;/&quot;
+jwks_uri = &quot;https://login.microsoftonline.com/&lt;tenant-id&gt;/discovery/keys&quot;
+</span></code></pre> <p>A v1.0 token's <code>scp</code> holds the scope's own name (<code>mcp</code>). Tokens for an application, rather than a user, carry <code>roles</code> instead of <code>scp</code>; the gateway does not read <code>roles</code> as scopes, so leave <code>scopes</code> empty for those and decide what they may call in tool policy, by <code>agent</code>.</p> <p>An application's token reads as a client only with the <code>idtyp</code> claim: under <strong>Token configuration</strong>, add the optional claim <code>idtyp</code> to access tokens. Without it, the gateway reads it as a user's, and <code>user_tools</code> does not stop it.</p> <h2 id="okta">Okta</h2> <p>Use a custom authorization server: tokens from the org authorization server are meant for Okta's own APIs and cannot be checked by a third party.</p> <ol> <li>Create an authorization server whose <strong>Audience</strong> is the gateway's <code>resource</code>, and add a scope <code>mcp</code> to it.</li> <li>Add an access policy and a rule that grant <code>mcp</code> to each agent's client.</li> </ol> <pre tabindex="0" class="highlight language-toml"><code class="language-toml" data-lang="toml"><span class="text plain">[agents]
+resource = &quot;https://mcp.example.org&quot;
+scopes = [&quot;mcp&quot;]
+
+[[agents.issuers]]
+issuer = &quot;https://example.okta.com/oauth2/&lt;authorization-server-id&gt;&quot;
+jwks_uri = &quot;https://example.okta.com/oauth2/&lt;authorization-server-id&gt;/v1/keys&quot;
+</span></code></pre> <h2 id="when-a-token-is-refused">When a token is refused</h2> <p>The gateway answers 401 with <code>WWW-Authenticate</code> naming the reason, and the audit log records it (<a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/docs/errors.md">errors.md</a>). The usual causes: an <code>issuer</code> that differs from the token's <code>iss</code> by a trailing slash, an audience that is not exactly the <code>resource</code>, and a scope requested under another name. Decode a token's claims, without checking it, to compare: <code>cut -d. -f2 &lt;&lt;&lt;&quot;$TOKEN&quot; | tr '_-' '/+' | base64 -d</code>.</p> </div> <aside class="doc-toc" aria-labelledby="toc-title"> <p class="toc-title" id="toc-title">On this page</p> <nav aria-label="On this page"><ol class="toc-list"><li><a href="#keycloak">Keycloak</a></li><li><a href="#entra-id">Entra ID</a></li><li><a href="#okta">Okta</a></li><li><a href="#when-a-token-is-refused">When a token is refused</a></li></ol></nav> </aside> </div> </article> </main> <footer class="site-footer"> <div class="container"> <div class="footer-cols"> <div> <h2>Product</h2> <ul> <li><a href="/architecture/">How it works</a></li> <li><a href="/features/">Features</a></li> <li><a href="/library/">Crates</a></li> <li><a href="/documentation/">Documentation</a></li> <li><a href="/comparisons/">Comparisons</a></li> <li><a href="/roadmap/">Roadmap</a></li> <li><a href="/changelog/">Changelog</a></li> </ul> </div> <div> <h2>Source</h2> <ul> <li><a href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">Tunnelward on GitHub</a></li> <li><a href="https://github.com/sebastienrousseau/tunnelward/releases" rel="noopener noreferrer">Releases</a></li> <li><a href="/getting-started/">Getting started</a></li> <li><a href="/examples/">Examples</a></li> <li><a href="/benchmarks/">Benchmarks</a></li> </ul> </div> <div> <h2>About</h2> <ul> <li><a href="/about/">About Tunnelward</a></li> <li><a href="/security/">Security &amp; supply chain</a></li> <li><a href="/compliance/">Audit &amp; compliance</a></li> <li><a href="/contributing/">Contributing</a></li> <li><a href="/contact/">Contact</a></li> <li><a href="/faqs/">FAQ</a></li> </ul> </div> <div> <h2>Feeds</h2> <ul> <li><a href="/rss.xml">RSS</a></li> <li><a href="/atom.xml">Atom</a></li> <li><a href="/feed.json">JSON Feed</a></li> <li><a href="/sitemap.xml">Sitemap</a></li> <li><a href="/accessibility/">Accessibility</a></li> </ul> </div> </div> <div class="footer-assurance"> <p><strong>No inbound port.</strong> Services dial out to a gateway and prove what they are; agents reach them through it.</p> <p><strong>Post-quantum on every TLS hop.</strong> TLS 1.3 only, with <code>X25519MLKEM768</code> offered first, and mutual TLS between connector and gateway.</p> <p><strong>Two licences, split by what you embed.</strong> MIT or Apache-2.0 for the connector and SDK crates; GPL-3.0-only for the gateway and the <code>tunnelward</code> binary.</p> </div> <div class="footer-legal"> <span>&copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. This website is released under Apache-2.0 or MIT.</span> <span>Tunnelward is an independent open-source project, not yet ready for production. <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/made-with-ssg/">Made with SSG</a>.</span> </div> </div> </footer> <script src="/main.567b5e32.js" defer integrity="sha384-3CYCm6lvqmBqwpDWdjUrGl86C9MlJqnRTPWjTwgUWHamxtkdcjDgyOiUH4lkAJbt" crossorigin="anonymous"></script> 
+<!-- SSG Search Widget -->
+<div id="ssg-search-widget">
+
+<!-- Search trigger button -->
+<button id="ssg-search-btn" type="button" aria-label="Search">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<span>Search</span>
+<kbd>K</kbd>
+</button>
+<!-- Search modal -->
+<div id="ssg-search-overlay" role="dialog" aria-label="Search">
+<div id="ssg-search-box">
+<div id="ssg-search-header">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input id="ssg-search-input" type="search" placeholder="Search documentation..." autocomplete="off" aria-label="Search"/>
+</div>
+<div id="ssg-search-results" aria-live="polite"></div>
+<div id="ssg-sr-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="ssg-search-footer"><span><kbd>Esc</kbd> close</span><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span><span><kbd>Enter</kbd> open</span></div>
+</div>
+</div>
+<script src="/_csp/61bc2fae7f71ccad.js" integrity="sha384-0oRzEmXgr9FJ6ttOmzhFx2dsSPgkO2fWLDzcLRT0sq5M9fYUce/wBPOMY7XmqkLT" crossorigin="anonymous"></script>
+</div>
+</body> </html> 

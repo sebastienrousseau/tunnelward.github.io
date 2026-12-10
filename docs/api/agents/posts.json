@@ -81,13 +81,112 @@
     "wordCount": 385
   },
   {
+    "date": "2026-12-10",
+    "description": "Admit agents with OAuth bearer tokens, decide which tool calls each agent may make with a policy, and hold high-impact calls for a person to approve.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Agents, tool policy and approval in Tunnelward",
+    "url": "https://tunnelward.com/docs/agents-and-policy/",
+    "wordCount": 719
+  },
+  {
+    "date": "2026-12-10",
+    "description": "A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, receipts and sending it to a SIEM.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "The Tunnelward audit log and its evidence",
+    "url": "https://tunnelward.com/docs/audit/",
+    "wordCount": 1123
+  },
+  {
+    "date": "2026-12-10",
+    "description": "How Tunnelward fits together: the gateway and its listeners, connectors that dial out, the connection, identity, routes, leases and MCP awareness.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Tunnelward concepts: gateway, connector and routes",
+    "url": "https://tunnelward.com/docs/concepts/",
+    "wordCount": 437
+  },
+  {
+    "date": "2026-12-10",
+    "description": "Run a connector for an HTTP service or a stdio MCP server, give it an SVID four ways, own routes, admit tested servers and pin the tools they serve.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Tunnelward connectors and their identity",
+    "url": "https://tunnelward.com/docs/connectors/",
+    "wordCount": 1389
+  },
+  {
+    "date": "2026-12-10",
+    "description": "Check the download before running it, install the tunnelward binary, and serve a local service to an agent through a gateway and a connector.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Install Tunnelward and run a first tunnel",
+    "url": "https://tunnelward.com/docs/first-tunnel/",
+    "wordCount": 328
+  },
+  {
+    "date": "2026-12-10",
+    "description": "Configure and run a gateway: its listeners, TLS, the ingress and connector admission, checked before it starts; then several gateways and Kubernetes.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Running a Tunnelward gateway, alone or several",
+    "url": "https://tunnelward.com/docs/gateway/",
+    "wordCount": 688
+  },
+  {
+    "date": "2026-12-10",
+    "description": "Configure the gateway to accept agents' OAuth tokens from Keycloak, Microsoft Entra ID or Okta, and what to check when one of their tokens is refused.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Agent tokens from Keycloak, Entra ID and Okta",
+    "url": "https://tunnelward.com/docs/identity-providers/",
+    "wordCount": 844
+  },
+  {
+    "date": "2026-12-10",
+    "description": "The Tunnelward manual, by task: concepts, a first tunnel, gateways, connectors, agent policy, audit, operations, troubleshooting, identity and regions.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Tunnelward manual: running it, task by task",
+    "url": "https://tunnelward.com/docs/index.html",
+    "wordCount": 135
+  },
+  {
+    "date": "2026-12-10",
+    "description": "Day-two operations: the admin API and console, taking a host out of service, stopping and upgrading, what reloads without a restart, and leases.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Operating Tunnelward: admin API and upgrades",
+    "url": "https://tunnelward.com/docs/operations/",
+    "wordCount": 942
+  },
+  {
+    "date": "2026-12-10",
+    "description": "A reference architecture for gateways in more than one region: regions kept apart by default, one connector fleet across regions, or both at once.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Running Tunnelward gateways in several regions",
+    "url": "https://tunnelward.com/docs/several-regions/",
+    "wordCount": 654
+  },
+  {
+    "date": "2026-12-10",
+    "description": "Every refusal carries a stable error id. What to check when a connector does not register, when requests fail and when a tool list is refused.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Troubleshooting Tunnelward by its error ids",
+    "url": "https://tunnelward.com/docs/troubleshooting/",
+    "wordCount": 469
+  },
+  {
     "date": "2026-12-06",
     "description": "Tunnelward reference: every CLI command, the gateway, connector and control plane configuration sections, the admin API, error ids, and the user manual.",
     "locale": "en-GB",
     "tags": [],
     "title": "Documentation: CLI, configuration, admin API | Tunnelward",
     "url": "https://tunnelward.com/documentation/",
-    "wordCount": 1840
+    "wordCount": 1852
   },
   {
     "date": "2026-12-06",

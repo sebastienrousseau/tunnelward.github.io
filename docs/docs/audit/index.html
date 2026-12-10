@@ -1,0 +1,150 @@
+<!DOCTYPE html> <!-- `no-js` is removed by theme-init.js. Until then, and forever if
+     scripting is unavailable, the stylesheet uses it to keep every
+     JavaScript-dependent affordance in a usable state. --> <html lang="en-GB" class="no-js"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /> <title>The Tunnelward audit log and its evidence</title> <!-- Strict same-origin policy. 'wasm-unsafe-eval' is what lets
+         WebAssembly.instantiateStreaming run the playground bundle. It permits
+         WASM compilation only; it does not re-enable eval() for JavaScript,
+         which is why it exists as a separate keyword. Without it the engine
+         fails to load with a CompileError and the playground silently becomes
+         a static shell. There is no form endpoint: the site posts nothing. --> <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';base-uri 'none';object-src 'none';script-src 'self' 'unsafe-inline';style-src 'self';img-src 'self' data: https://cloudcdn.pro;font-src 'self';connect-src 'self';manifest-src 'self';form-action 'none'"
+    /> <meta name="author" content="Sebastien Rousseau"> <meta name="description" content="A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, receipts and sending it to a SIEM."> <!-- Absolute URLs: Open Graph consumers do not resolve relative paths. --> <meta property="og:image" content="https://cloudcdn.pro/tunnelward/v1/og/documentation.png" /> <meta property="og:image:width" content="1200" /> <meta property="og:image:height" content="630" /> <meta property="og:image:alt" content="The Tunnelward audit log and its evidence" /> <meta name="twitter:image" content="https://cloudcdn.pro/tunnelward/v1/og/documentation.png" />  <link rel="alternate" hreflang="en-GB" href="https://tunnelward.com/docs/audit/" /> <link rel="alternate" hreflang="x-default" href="https://tunnelward.com/docs/audit/" /> <link rel="alternate" type="application/rss+xml" title="Tunnelward RSS" href="/rss.xml" /> <link rel="alternate" type="application/atom+xml" title="Tunnelward Atom" href="/atom.xml" /> <link rel="alternate" type="application/feed+json" title="Tunnelward JSON Feed" href="/feed.json" /> <link rel="manifest" href="/manifest.json" /> <link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg" /> <link rel="icon" href="https://cloudcdn.pro/tunnelward/v1/favicon.ico" sizes="any" /> <link rel="apple-touch-icon" href="https://cloudcdn.pro/tunnelward/v1/icons/180x180.png" /> <meta name="color-scheme" content="light dark" /> <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" /> <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" /> <!-- Native cross-document View Transitions. Browsers without support
+         ignore the hint and perform an ordinary navigation. --> <meta name="view-transition" content="same-origin" /> <!-- Authored structured data; see README "Structured data". --> <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tunnelward.com/#website",
+            "url": "https://tunnelward.com/",
+            "name": "Tunnelward",
+            "description": "A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, receipts and sending it to a SIEM.",
+            "inLanguage": "en-GB"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://tunnelward.com/#organization",
+            "name": "Tunnelward",
+            "url": "https://tunnelward.com/",
+            "logo": "https://cloudcdn.pro/tunnelward/v1/logos/tunnelward.svg",
+            "description": "Serve AI agents from behind a firewall: services dial out to a gateway, prove what they are, and need no inbound port.",
+            "sameAs": [
+              "https://github.com/sebastienrousseau/tunnelward",
+              "https://crates.io/crates/tunnelward"
+            ]
+          },
+          
+          
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://tunnelward.com/docs/audit/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tunnelward.com/" },
+              { "@type": "ListItem", "position": 2, "name": "6. The audit log and evidence", "item": "https://tunnelward.com/docs/audit/" }
+            ]
+          },
+          
+          
+          {
+            "@type": "WebPage",
+            "@id": "https://tunnelward.com/docs/audit/#webpage",
+            "url": "https://tunnelward.com/docs/audit/",
+            "name": "The Tunnelward audit log and its evidence",
+            "description": "A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, receipts and sending it to a SIEM.",
+            "inLanguage": "en-GB",
+            "isPartOf": { "@id": "https://tunnelward.com/#website" },
+            "publisher": { "@id": "https://tunnelward.com/#organization" },
+            "datePublished": "2026-12-10"
+          }
+        ]
+      }
+    </script> <!-- One stylesheet, built from styles.css then brand.css in that order:
+         brand.css overrides the design system and is unlayered, so it has to
+         follow it. Concatenated because both were render-blocking and the page
+         waited for the slower of two requests; minified because the sources are
+         half comments, which are worth their bytes in the repository and
+         nothing at all on the critical path. --> <link rel="stylesheet" href="/site.css" /> <!-- Only the playground needs the app styles. Loading them on every page
+         would be a page-weight regression for the pages that never use them. --> <!-- Fetched early so it is already in cache when the parser reaches its
+         tag at the end of the body. Without this the browser paints the plain
+         transcripts, waits a round trip for the script, and then replaces them
+         with taller terminals -- a layout shift that only appears over a real
+         network, which is why it did not show up locally. --> <!-- The banner is the largest thing on the page and therefore what Largest
+         Contentful Paint measures. Left to be discovered when the parser reaches
+         the image element, it starts only after the stylesheets, and the whole
+         page waits on it. Preloading with the same srcset and sizes lets it begin with the
+         first bytes of the document and still pick the right candidate. --> <link rel="preload" as="image"
+          href="https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp"
+          imagesrcset="https://cloudcdn.pro/stocks/images/digital-nodes-640.webp 640w,
+                       https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp 1200w"
+          imagesizes="100vw"
+          fetchpriority="high" /> <script src="/theme-init.6e337882.js" integrity="sha384-6BiTg7An7lCF6/gXP3wEYKbA+kpEcBUzq3CQIrq0dq0RpUhM09+XTuViJCc23wHX" crossorigin="anonymous"></script> <link rel="stylesheet" href="/highlight.18a792ed.css" integrity="sha384-1LR7z6Wjfy2pHsjPHZ9xhMSXtkIu3+GLB5LdMBwPMJ1RI12Eq7GbqYvF8r5u+fXL" crossorigin="anonymous"> <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1"> <meta property="og:title" content="The Tunnelward audit log and its evidence">
+<meta property="og:description" content="Manual 6. The audit log and evidence A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it,">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tunnelward.com/docs/audit/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Tunnelward audit log and its evidence">
+<meta name="twitter:description" content="Manual 6. The audit log and evidence A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it,">
+<link rel="canonical" href="https://tunnelward.com/docs/audit/"><link rel="stylesheet" href="/_csp/43c1a17b3aee048a.css" integrity="sha384-Bb1gtO3MG1MT5PGeYbbueG8v5BQt7qbsjdUiZ6bClotB6m6Q4ECA48/aMb5tBTdp" crossorigin="anonymous"><link rel="sbom" type="application/vnd.cyclonedx+json" href="/sbom.cdx.json">
+</head> <body> <a class="skip-link" href="#main">Skip to main content</a> <header class="site-header"> <div class="container header-inner"> <a class="brand" href="/"> <span class="brand-mark" aria-hidden="true"></span> <span class="brand-text">Tunnelward</span> </a> <nav class="site-nav" aria-label="Primary"> <!-- Always present; CSS hides it above 48rem. --> <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      > <span class="visually-hidden">Menu</span> <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <line x1="3" y1="6" x2="21" y2="6" /> <line x1="3" y1="12" x2="21" y2="12" /> <line x1="3" y1="18" x2="21" y2="18" /> </svg> <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <line x1="5" y1="5" x2="19" y2="19" /> <line x1="19" y1="5" x2="5" y2="19" /> </svg> </button> <!-- Five categories and one action, not a list of pages: how it
+           works, what it does, the crates it ships as, how to use it, who is
+           behind it. Each carries the pages beneath it. --> <ul class="nav-menu" id="navMenu"> <li> <a class="nav-link" href="/architecture/" >How it works</a> </li> <li> <a class="nav-link" href="/features/" >Features</a> </li> <li> <a class="nav-link" href="/library/" >Crates</a> </li> <li> <a class="nav-link" href="/documentation/" >Docs</a> </li> <li> <a class="nav-link" href="/about/" >About</a> </li> <li> <a class="nav-link nav-cta" href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">GitHub</a> </li> </ul> <!-- Icon swapped by CSS on [data-theme]; no scripted relabelling. --> <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"> <span class="visually-hidden">Dark theme</span> <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <circle cx="12" cy="12" r="4" /> <line x1="12" y1="2" x2="12" y2="5" /> <line x1="12" y1="19" x2="12" y2="22" /> <line x1="2" y1="12" x2="5" y2="12" /> <line x1="19" y1="12" x2="22" y2="12" /> </svg> <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /> </svg> </button> </nav> </div> </header> <main id="main"> <!-- Every page opens with the same masthead, and a photograph behind it when
+     the page names one. Consistency is the point: a reference page and a
+     briefing page should look like parts of the same publication, and the
+     difference between them should be the content, not the furniture.
+
+     The scrim does the work. Photographs vary in brightness and colour; the
+     gradient does not, so the title has the same contrast whichever image sits
+     underneath, and it renders identically on the pages that have no image. --> <section class="page-banner" aria-labelledby="page-heading"> <img class="page-banner-image"
+       src="https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp"
+       srcset="https://cloudcdn.pro/stocks/images/digital-nodes-640.webp 640w,
+               https://cloudcdn.pro/stocks/images/digital-nodes-1200.webp 1200w"
+       sizes="100vw"
+       width="1280" height="340"
+       alt="Glowing red and blue network nodes joined by thin lines on a dark background"
+       fetchpriority="high" decoding="async" /> <div class="page-banner-body"> <div class="container stack"> <p class="eyebrow">Manual</p> <h1 id="page-heading">6. The audit log and evidence</h1> <p class="lead">A hash-chained audit log with signed checkpoints: turning it on, what it records, checking it offline, searching it, receipts and sending it to a SIEM.</p> </div> </div> </section> <article class="section"> <div class="container doc-layout"> <div class="prose stack doc-main"> <!-- Generated by scripts/sync-manual.py from tunnelward v0.0.38; do not edit. --> <p>The audit log records every request, every admin action and every connector registration, accepted or refused, as JSON Lines. Each line carries the hash of the one before it, and signed checkpoints cover the chain, so a removed, reordered or edited line is found by anyone with the public key, offline (ADR 0008). The format is in <a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/audit.rs"><code>audit.rs</code></a>.</p> <h2 id="turning-it-on">Turning it on</h2> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> audit keygen<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>out</span> audit.key   <span class="comment line number-sign shell"><span class="punctuation definition comment begin shell">#</span></span><span class="comment line number-sign shell"> audit.key, audit.key.pub, audit.key.pseudonym</span><span class="comment line number-sign shell">
+</span></span></span></code></pre> <pre tabindex="0" class="highlight language-toml"><code class="language-toml" data-lang="toml"><span class="text plain">[audit]
+path = &quot;audit.jsonl&quot;
+key = &quot;audit.key&quot;
+checkpoint_every = 1000   # a signed checkpoint after this many lines
+checkpoint_secs = 60      # or after this long
+receipts = false          # true: a signed receipt on every answer
+previous_keys = []        # .pub files of keys that signed it before `key`
+</span></code></pre> <p>Checkpoints and receipts are signed with a composite ML-DSA-65 and Ed25519 key: both signatures must verify, so the log holds even if one of the two algorithms is broken (ADR 0007).</p> <h2 id="what-it-records-and-what-it-does-not">What it records, and what it does not</h2> <p>For each request: who called (the OAuth client id, the AI provider the gateway saw, the evidence level, and any claim the evidence does not back), what (host, path, the MCP calls in the body), the decision, its error id and status, the risk score and its signals, <code>would_deny</code> in shadow mode, digests of the request and response bodies, and the time taken. When the connector's result checks find something in a tool's answer (chapter 4), the entry's <code>result_findings</code> lists each: the tool, the kind, where, and whether it was withheld, never the text. Each connector registration is an entry of its own: the identity its certificate proved, what it claimed, the attestation and the MCP server it was admitted with, or why it was refused. Client addresses and certificates are kept as keyed-hash pseudonyms, with the <code>.pseudonym</code> key, and arguments and results as digests, never in the clear. <code>raw_days</code> (at most 30, 0 by default) keeps raw client addresses beside the log for that long, for incident response. <a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/docs/DPIA.md"><code>docs/DPIA.md</code></a> states each field for a data protection impact assessment.</p> <h2 id="checking-it">Checking it</h2> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> audit verify<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>key</span> audit.key.pub audit.jsonl</span>
+</span></code></pre> <p>checks the chain, the order and every checkpoint's signature. After a key rotation, pass both public keys, comma-separated.</p> <h2 id="searching-it">Searching it</h2> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> audit search<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>key</span> audit.key.pub<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>decision</span> refused <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>tool</span> delete_file<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>since</span> 2026-12-01T00:00:00Z audit.jsonl</span>
+</span></code></pre> <p>verifies the whole log first, as <code>audit verify</code> does, and searches only a log that passes: an entry it prints is one the signed chain backs. It prints the newest matches as JSON Lines, newest first, each with its <code>seq</code>, its time in RFC 3339 and <code>signed</code>, false for lines after the last checkpoint. Filters, all optional and all required to match: <code>--request</code>, <code>--decision</code>, <code>--tool</code>, <code>--finding</code> (a result finding's kind, such as <code>instructions</code>), <code>--client</code> (the OAuth client id), <code>--path</code> (a prefix), <code>--error</code>, <code>--min-risk</code>, <code>--since</code> and <code>--until</code>. <code>--limit</code> is 100 by default and 1,000 at most; the count of every match goes to standard error.</p> <h2 id="disputes">Disputes</h2> <p>When a caller disputes what the gateway did with a request, give them the evidence for that one request, not the log:</p> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> audit dispute<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>key</span> audit.key.pub<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>request</span> <span class="keyword operator assignment redirection shell">&lt;</span>id<span class="keyword operator assignment redirection shell">&gt;</span> <span class="punctuation separator continuation line shell">\
+</span><span class="variable parameter option shell"><span class="punctuation definition parameter shell">  --</span>receipt</span> <span class="keyword operator assignment redirection shell">&lt;</span>receipt</span> <span class="keyword operator logical pipe shell">|</span> <span class="meta function-call shell"><span class="variable function shell">file</span></span> <span class="keyword operator logical pipe shell">|</span> <span class="meta function-call shell"><span class="variable function shell">-</span></span><span class="meta function-call arguments shell"><span class="keyword operator assignment redirection shell">&gt;</span> <span class="punctuation terminator file-descriptor shell">-</span>-out dispute.json audit.jsonl</span>
+<span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> audit dispute verify<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>key</span> audit.key.pub dispute.json</span>
+</span></code></pre> <p>The bundle (<code>tunnelward-dispute/1</code>, JSON) holds the request's line, the lines after it up to the checkpoint that signs them, exactly as the log holds them, and the caller's receipt if they kept one. <code>dispute verify</code> needs nothing but the bundle and the gateway's public key, which the person checking must get from you, not from the bundle: it follows the chain to the checkpoint, checks its signature, and checks that the receipt is signed, names the same request and is the one whose digest the entry recorded. Changing any byte of the entry fails it. The lines between the request and its checkpoint are other callers' entries, with addresses as pseudonyms and bodies as digests, at most a checkpoint interval of them: lower <code>checkpoint_every</code> if that is too many to share. A request no checkpoint signs yet has no bundle until the next checkpoint, at most <code>checkpoint_secs</code> later.</p> <h2 id="rotating-the-signing-key">Rotating the signing key</h2> <p>Make a new key with <code>tunnelward audit keygen --out audit-2.key</code>, point <code>[audit] key</code> at it (keep <code>pseudonym_key</code> as it is: a new one ends linkability across the rotation), then <code>POST /keys/rotate</code> on the admin API. The gateway checkpoints everything already queued with the old key, then signs checkpoints and receipts with the new one; no request waits and nothing goes unsigned. From then on, <code>audit verify</code> needs both public keys (add the old one to <code>previous_keys</code>, so the gateway's own console can check the whole log after a restart), and a receipt verifies with the key that was in use when it was issued. Without the admin API, a restart does the same.</p> <h2 id="receipts">Receipts</h2> <p>With <code>receipts = true</code>, every answer carries a <code>tw-receipt</code>: a signed statement of the call, its decision and digests, which the caller can keep and anyone can check without the log:</p> <pre tabindex="0" class="highlight language-bash"><code class="language-bash" data-lang="bash"><span class="source shell bash"><span class="meta function-call shell"><span class="variable function shell">tunnelward</span></span><span class="meta function-call arguments shell"> receipt verify<span class="variable parameter option shell"><span class="punctuation definition parameter shell"> --</span>key</span> audit.key.pub <span class="keyword operator assignment redirection shell">&lt;</span>receipt<span class="keyword operator assignment redirection shell">&gt;</span>
+</span></span></code></pre> <p>A caller can check them in its own code too, with nothing but its runtime: the TypeScript verifier on Node 24.7 or later (<a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/sdk/typescript/receipt/README.md"><code>sdk/typescript/receipt</code></a>) and the Java one on JDK 25 or later (<a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/sdk/java/receipt/README.md"><code>sdk/java/receipt</code></a>).</p> <h2 id="to-a-siem">To a SIEM</h2> <p><code>tunnelward audit export audit.jsonl</code> writes the entries as OCSF 1.3.0 events. <code>[audit.export]</code> (<a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/crates/tw-cli/src/export.rs"><code>export.rs</code></a>) sends them live, over TLS, as they are written.</p> <h3 id="splunk-and-microsoft-sentinel">Splunk and Microsoft Sentinel</h3> <p><a href="https://github.com/sebastienrousseau/tunnelward/blob/v0.0.38/deploy/siem"><code>deploy/siem/</code></a> has six alerts for each, the same in both: many refused requests from one client, an agent identity mismatch, a refused connector registration, an admin change, a policy in shadow mode that would deny, and a request with a risk score of 70 or more.</p> <ul> <li><strong>Splunk:</strong> <code>splunk/props.conf</code> defines the sourcetype <code>tunnelward:ocsf</code>, one event per line; <code>splunk/savedsearches.conf</code> holds the alerts. Splunk's TCP input does not read the octet-counted framing <code>[audit.export.syslog]</code> sends, so put a relay that writes one message per line in front (SC4S, rsyslog, syslog-ng), or index the output of <code>tunnelward audit export</code>.</li> <li><strong>Sentinel:</strong> send <code>[audit.export.syslog]</code> to a host with the Azure Monitor Agent and a Syslog data collection rule for facility <code>log_audit</code>. Save <code>sentinel/TunnelwardOCSF.kql</code> as a workspace function named <code>TunnelwardOCSF</code>; each file in <code>sentinel/rules/</code> is a scheduled analytics rule's query, its name and severity in its header.</li> </ul> <p><strong>Tested:</strong> every field a search or rule names, and every event class it filters on, is checked against the events the gateway exports (<code>crates/tw-audit/tests/siem_content.rs</code>), so a change to the OCSF mapping that breaks an alert fails the build. <strong>Not tested:</strong> the content in a running Splunk or Sentinel; check the thresholds against your traffic.</p> </div> <aside class="doc-toc" aria-labelledby="toc-title"> <p class="toc-title" id="toc-title">On this page</p> <nav aria-label="On this page"><ol class="toc-list"><li><a href="#turning-it-on">Turning it on</a></li><li><a href="#what-it-records-and-what-it-does-not">What it records, and what it does not</a></li><li><a href="#checking-it">Checking it</a></li><li><a href="#searching-it">Searching it</a></li><li><a href="#disputes">Disputes</a></li><li><a href="#rotating-the-signing-key">Rotating the signing key</a></li><li><a href="#receipts">Receipts</a></li><li><a href="#to-a-siem">To a SIEM</a></li></ol></nav> </aside> </div> </article> </main> <footer class="site-footer"> <div class="container"> <div class="footer-cols"> <div> <h2>Product</h2> <ul> <li><a href="/architecture/">How it works</a></li> <li><a href="/features/">Features</a></li> <li><a href="/library/">Crates</a></li> <li><a href="/documentation/">Documentation</a></li> <li><a href="/comparisons/">Comparisons</a></li> <li><a href="/roadmap/">Roadmap</a></li> <li><a href="/changelog/">Changelog</a></li> </ul> </div> <div> <h2>Source</h2> <ul> <li><a href="https://github.com/sebastienrousseau/tunnelward" rel="noopener noreferrer">Tunnelward on GitHub</a></li> <li><a href="https://github.com/sebastienrousseau/tunnelward/releases" rel="noopener noreferrer">Releases</a></li> <li><a href="/getting-started/">Getting started</a></li> <li><a href="/examples/">Examples</a></li> <li><a href="/benchmarks/">Benchmarks</a></li> </ul> </div> <div> <h2>About</h2> <ul> <li><a href="/about/">About Tunnelward</a></li> <li><a href="/security/">Security &amp; supply chain</a></li> <li><a href="/compliance/">Audit &amp; compliance</a></li> <li><a href="/contributing/">Contributing</a></li> <li><a href="/contact/">Contact</a></li> <li><a href="/faqs/">FAQ</a></li> </ul> </div> <div> <h2>Feeds</h2> <ul> <li><a href="/rss.xml">RSS</a></li> <li><a href="/atom.xml">Atom</a></li> <li><a href="/feed.json">JSON Feed</a></li> <li><a href="/sitemap.xml">Sitemap</a></li> <li><a href="/accessibility/">Accessibility</a></li> </ul> </div> </div> <div class="footer-assurance"> <p><strong>No inbound port.</strong> Services dial out to a gateway and prove what they are; agents reach them through it.</p> <p><strong>Post-quantum on every TLS hop.</strong> TLS 1.3 only, with <code>X25519MLKEM768</code> offered first, and mutual TLS between connector and gateway.</p> <p><strong>Two licences, split by what you embed.</strong> MIT or Apache-2.0 for the connector and SDK crates; GPL-3.0-only for the gateway and the <code>tunnelward</code> binary.</p> </div> <div class="footer-legal"> <span>&copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. This website is released under Apache-2.0 or MIT.</span> <span>Tunnelward is an independent open-source project, not yet ready for production. <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/made-with-ssg/">Made with SSG</a>.</span> </div> </div> </footer> <script src="/main.567b5e32.js" defer integrity="sha384-3CYCm6lvqmBqwpDWdjUrGl86C9MlJqnRTPWjTwgUWHamxtkdcjDgyOiUH4lkAJbt" crossorigin="anonymous"></script> 
+<!-- SSG Search Widget -->
+<div id="ssg-search-widget">
+
+<!-- Search trigger button -->
+<button id="ssg-search-btn" type="button" aria-label="Search">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<span>Search</span>
+<kbd>K</kbd>
+</button>
+<!-- Search modal -->
+<div id="ssg-search-overlay" role="dialog" aria-label="Search">
+<div id="ssg-search-box">
+<div id="ssg-search-header">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input id="ssg-search-input" type="search" placeholder="Search documentation..." autocomplete="off" aria-label="Search"/>
+</div>
+<div id="ssg-search-results" aria-live="polite"></div>
+<div id="ssg-sr-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="ssg-search-footer"><span><kbd>Esc</kbd> close</span><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span><span><kbd>Enter</kbd> open</span></div>
+</div>
+</div>
+<script src="/_csp/61bc2fae7f71ccad.js" integrity="sha384-0oRzEmXgr9FJ6ttOmzhFx2dsSPgkO2fWLDzcLRT0sq5M9fYUce/wBPOMY7XmqkLT" crossorigin="anonymous"></script>
+</div>
+</body> </html> 

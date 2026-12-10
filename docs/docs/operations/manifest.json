@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "Day-two operations: the admin API and console, taking a host out of service, stopping and upgrading, what reloads withou",
+  "display": "standalone",
+  "icons": [],
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": null
+}

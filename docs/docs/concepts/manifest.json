@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "How Tunnelward fits together: the gateway and its listeners, connectors that dial out, the connection, identity, routes,",
+  "display": "standalone",
+  "icons": [],
+  "name": "Tunnelward",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "short_name": "Tunnelward",
+  "start_url": ".",
+  "theme_color": null
+}
