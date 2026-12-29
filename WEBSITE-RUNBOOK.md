@@ -10,6 +10,9 @@ Retired paths: none.
 
 ## 1. Hosting and deploy
 
+- [x] Workers named by product and type
+  (2026-12-29: `tunnelward` is now `tunnelward-site` and `tunnelward-preview` is now
+  `tunnelward-site-preview`; earlier entries use the old names.)
 - [x] Cloudflare Workers static assets serve `docs/` (owner decision,
   2026-12-06, as the standard requires): `wrangler.jsonc`, with
   `worker/notFound.js` for 404s, deployed by `deploy-cloudflare.yml`
